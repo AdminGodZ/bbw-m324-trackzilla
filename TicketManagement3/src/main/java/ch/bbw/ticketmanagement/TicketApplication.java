@@ -4,11 +4,13 @@ package ch.bbw.ticketmanagement;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.context.annotation.Bean;
 
 import java.util.logging.Logger;
 
 @SpringBootApplication
+@EnableDiscoveryClient
 public class TicketApplication {
 	private Logger log = Logger.getLogger(String.valueOf(TicketApplication.class));
 
