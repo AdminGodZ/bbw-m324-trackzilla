@@ -62,10 +62,8 @@ public class TicketRestController {
     public Mono<Ticket> getTicket(@PathVariable Integer id) throws InterruptedException {
         log.info("Calling Ticket Service to get ticket with id: {}", id);
 
-        // Reaktive Verzögerung von 5 Sekunden (länger als timeout von 2s)
-        return Mono.delay(Duration.ofSeconds(15))
-                .then(userClient.getUserById(id)
-                        .doOnNext(user -> log.info("User: {}", user)))
+        return userClient.getUserById(id)
+                .doOnNext(user -> log.info("User: {}", user))
                 .then(webClientBuilder.build()
                         .get()
                         .uri("http://ticket-management-service/tickets/{id}", id)

@@ -1,4 +1,4 @@
-# Abgleich: Vorlage `bugtracker25-after Eureka` und Aufgabe 14.3
+# Abgleich: Vorlage `m324-bugtracker-Vorlage` und Aufgabe 14.3
 
 Vergleich der Vorlage mit der Lernaufgabe *14.3 TrackZilla Maven-Artefakte CI/CD*.
 Gelesen wurden nur POMs, Properties und Entities. Es wurde nichts gebaut oder verändert.
