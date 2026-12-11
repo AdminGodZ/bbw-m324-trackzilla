@@ -1,0 +1,2 @@
+$ gh api repos/AdminGodZ/bbw-m324-trackzilla/branches/main/protection --jq "{checks: .required_status_checks.contexts, strict: .required_status_checks.strict, enforce_admins: .enforce_admins.enabled, allow_force_pushes: .allow_force_pushes.enabled, allow_deletions: .allow_deletions.enabled}"
+{"allow_deletions":false,"allow_force_pushes":false,"checks":["build (Java 17)","build (Java 21)"],"enforce_admins":true,"strict":true}

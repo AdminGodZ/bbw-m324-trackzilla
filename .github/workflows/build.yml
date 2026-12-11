@@ -52,13 +52,6 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
 
-      - name: Maven-Distribution des Wrappers aus dem Cache
-        if: github.event_name != 'workflow_dispatch' || inputs.use-cache
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/wrapper
-          key: maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
-
       - name: Maven Wrapper vorbereiten (Timeout und Wiederholung)
         run: .github/scripts/mvnw-warmup.sh
 
@@ -120,12 +113,6 @@ jobs:
           server-id: github
           server-username-env-var: GITHUB_ACTOR
           server-password-env-var: GITHUB_TOKEN
-
-      - name: Maven-Distribution des Wrappers aus dem Cache
-        uses: actions/cache@v6
-        with:
-          path: ~/.m2/wrapper
-          key: maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Maven Wrapper vorbereiten (Timeout und Wiederholung)
         run: .github/scripts/mvnw-warmup.sh
