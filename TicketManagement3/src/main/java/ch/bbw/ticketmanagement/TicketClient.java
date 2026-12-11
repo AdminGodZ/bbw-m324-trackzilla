@@ -19,6 +19,8 @@ public class TicketClient {
                 .get()
                 .uri(baseUrl + "/tickets/{id}", id)
                 .retrieve()
+                // 404 von Spring Data REST: das Ticket gibt es nicht, der Service ist aber erreichbar
+                .onStatus(status -> status.value() == 404, response -> Mono.error(new TicketNotFoundException(id)))
                 .bodyToMono(Ticket.class)
                 // Spring Data REST liefert die ID nicht im JSON-Body mit
                 .doOnNext(ticket -> ticket.setId(id));

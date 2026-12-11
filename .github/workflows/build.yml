@@ -18,8 +18,9 @@ on:
 permissions:
   contents: read
 
-# Bei Pull Requests ältere Läufe abbrechen, wenn neue Commits kommen. Auf main nie abbrechen:
-# sonst bricht ein neuer Merge einen laufenden SNAPSHOT-Deploy mittendrin ab.
+# Bei Pull Requests ältere Läufe abbrechen, wenn neue Commits kommen. Auf main keinen laufenden
+# Lauf abbrechen, sonst bricht ein neuer Merge einen SNAPSHOT-Deploy mittendrin ab. Ein noch
+# wartender Lauf wird von GitHub durch den neueren ersetzt; dieser deployt den neueren Stand.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -37,6 +38,9 @@ jobs:
     steps:
       - name: Code auschecken
         uses: actions/checkout@v7
+        with:
+          # Token nicht in .git/config ablegen, kein Schritt braucht Git-Schreibzugriff
+          persist-credentials: false
 
       - name: Java ${{ matrix.java }} (Temurin)
         uses: actions/setup-java@v6
@@ -107,6 +111,9 @@ jobs:
     steps:
       - name: Code auschecken
         uses: actions/checkout@v7
+        with:
+          # Token nicht in .git/config ablegen, kein Schritt braucht Git-Schreibzugriff
+          persist-credentials: false
 
       - name: Java 17 (Temurin) mit Server "github"
         uses: actions/setup-java@v6
@@ -163,6 +170,9 @@ jobs:
     steps:
       - name: Code auschecken
         uses: actions/checkout@v7
+        with:
+          # Token nicht in .git/config ablegen, kein Schritt braucht Git-Schreibzugriff
+          persist-credentials: false
 
       - name: Java 17 (Temurin)
         uses: actions/setup-java@v6

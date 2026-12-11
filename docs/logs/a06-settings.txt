@@ -1,6 +1,6 @@
 $ ls -l ~/.m2/settings.xml
--rw-------@ timheld staff 564 Dec 11 08:56 ~/.m2/settings.xml
-$ cat ~/.m2/settings.xml   # Token unkenntlich gemacht
+-rw-------@ 1 timheld  staff  564 Dec 11 08:56 ~/.m2/settings.xml
+$ sed -E 's/(ghp_|github_pat_)[A-Za-z0-9_]+/\1****/' ~/.m2/settings.xml   # Token maskiert ausgeben
 <?xml version="1.0" encoding="UTF-8"?>
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -10,9 +10,9 @@ $ cat ~/.m2/settings.xml   # Token unkenntlich gemacht
     <server>
       <id>github</id>
       <username>AdminGodZ</username>
-      <password>ghp_********************************</password>
+      <password>ghp_****</password>
     </server>
   </servers>
 </settings>
-$ git grep -c "ghp_" -- . ; echo "Treffer im Repo: $? (1 = keine)"
-Treffer im Repo: 1 (1 = keine)
+$ git grep -nE 'gh[p]_[A-Za-z0-9]{36}|github_pa[t]_[A-Za-z0-9_]{22,}'; echo "Exit-Code: $? (1 = kein Treffer)"
+Exit-Code: 1 (1 = kein Treffer)

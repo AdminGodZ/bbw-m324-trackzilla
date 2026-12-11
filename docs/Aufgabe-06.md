@@ -23,7 +23,7 @@ Konfiguration: PR #5 · Deploy von `v1.0.0`
 **`~/.m2/settings.xml`**: Zugangsdaten nur lokal. Die `<id>github</id>` verbindet den Server-Eintrag mit dem Repository in der POM.
 
 - Personal Access Token (classic) mit Scope `write:packages`, was `read:packages` einschliesst. Gültig bis 9. Februar 2027.
-- Die Datei liegt **ausserhalb** des Repositories und hat die Rechte `600`, nur der Besitzer darf sie lesen. `git grep -E 'ghp_[A-Za-z0-9]{36}|github_pat_'` findet im Repository kein echtes Token (Exit-Code 1). Der maskierte Platzhalter im Transkript `logs/a06-settings.txt` passt bewusst nicht auf dieses Muster.
+- Die Datei liegt **ausserhalb** des Repositories und hat die Rechte `600`, nur der Besitzer darf sie lesen. `git grep -nE 'gh[p]_[A-Za-z0-9]{36}|github_pa[t]_[A-Za-z0-9_]{22,}'` findet im Repository kein Token (Exit-Code 1). Die Klammern `[p]` und `[t]` sorgen dafür, dass das Muster nicht seine eigene Zeile in dieser Doku findet. Der maskierte Platzhalter im Transkript passt ebenfalls nicht.
 
 ![settings.xml](img/a06-settings.png)
 
@@ -84,4 +84,4 @@ Unterschied zu GitHub Packages: Reposilite braucht keinen GitHub-Account und fun
 
 ---
 
-Transkripte der Terminal-Bilder: [`a06-deploy-409.txt`](logs/a06-deploy-409.txt), [`a06-deploy.txt`](logs/a06-deploy.txt), [`a06-reposilite.txt`](logs/a06-reposilite.txt), [`a06-settings.txt`](logs/a06-settings.txt), [`a06-snapshot-deploy.txt`](logs/a06-snapshot-deploy.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a06-deploy-409.txt`](logs/a06-deploy-409.txt), [`a06-deploy.txt`](logs/a06-deploy.txt), [`a06-reposilite.txt`](logs/a06-reposilite.txt), [`a06-settings.txt`](logs/a06-settings.txt), [`a06-snapshot-deploy.txt`](logs/a06-snapshot-deploy.txt)

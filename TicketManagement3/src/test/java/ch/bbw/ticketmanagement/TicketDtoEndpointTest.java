@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** GET /api/v1/{id}: TicketDto aus trackzilla-common bzw. ErrorResponse bei unbekannter ID. */
+/** GET /api/v1/tickets/{id}/dto: TicketDto aus trackzilla-common bzw. ErrorResponse bei unbekannter ID. */
 @ExtendWith(MockitoExtension.class)
 class TicketDtoEndpointTest {
 
@@ -41,7 +41,7 @@ class TicketDtoEndpointTest {
         ticket.setId(7);
         when(ticketRepository.findById(7)).thenReturn(Optional.of(ticket));
 
-        mvc.perform(get("/api/v1/7"))
+        mvc.perform(get("/api/v1/tickets/7/dto"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(7))
                 .andExpect(jsonPath("$.title").value("Sortieren nach Datum"))
@@ -53,12 +53,12 @@ class TicketDtoEndpointTest {
     void unbekannteIdLiefert404MitErrorResponse() throws Exception {
         when(ticketRepository.findById(99)).thenReturn(Optional.empty());
 
-        mvc.perform(get("/api/v1/99"))
+        mvc.perform(get("/api/v1/tickets/99/dto"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.error").value("Not Found"))
                 .andExpect(jsonPath("$.message").value("Ticket 99 nicht gefunden"))
-                .andExpect(jsonPath("$.path").value("/api/v1/99"))
+                .andExpect(jsonPath("$.path").value("/api/v1/tickets/99/dto"))
                 .andExpect(jsonPath("$.timestamp").exists());
     }
 }

@@ -46,4 +46,4 @@ Nicht umgesetzt, weil die Pipeline in Aufgabe 09 die Version bewusst mit `versio
 
 ---
 
-Transkripte der Terminal-Bilder: [`a05-install.txt`](logs/a05-install.txt), [`a05-snapshot.txt`](logs/a05-snapshot.txt), [`a05-tag.txt`](logs/a05-tag.txt), [`a05-versions-set.txt`](logs/a05-versions-set.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a05-install.txt`](logs/a05-install.txt), [`a05-snapshot.txt`](logs/a05-snapshot.txt), [`a05-tag.txt`](logs/a05-tag.txt), [`a05-versions-set.txt`](logs/a05-versions-set.txt)

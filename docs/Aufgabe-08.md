@@ -8,7 +8,7 @@ Workflow: [`.github/workflows/build.yml`](../.github/workflows/build.yml) · PR 
 | --- | --- |
 | Trigger | `push` und `pull_request` auf `main`, dazu `workflow_dispatch` mit Schalter `use-cache` (für den Cache-Vergleich) |
 | Rechte | `permissions: contents: read` (nur lesen) für den Workflow. Mehr bekommen nur zwei Jobs auf `main`: `snapshot-deploy` (`packages: write`, Aufgabe 09) und `dependency-graph` (`contents: write`, Aufgabe 10). |
-| Parallelität | `concurrency` bricht bei Pull Requests ältere Läufe ab, wenn neue Commits kommen. Auf `main` wird nie abgebrochen, sonst könnte ein neuer Merge einen laufenden SNAPSHOT-Deploy unterbrechen (PR #30). |
+| Parallelität | `concurrency` bricht bei Pull Requests ältere Läufe ab, wenn neue Commits kommen. Auf `main` wird kein laufender Lauf abgebrochen, sonst könnte ein neuer Merge einen SNAPSHOT-Deploy mittendrin unterbrechen (PR #30). Ein noch wartender Lauf wird durch den neueren ersetzt, der dann den neueren Stand deployt. |
 | Job `build` | `actions/checkout@v7` → `actions/setup-java@v6` (Temurin) → Maven-Cache → Wrapper vorbereiten → `./mvnw -B -ntp verify` |
 | Maven-Cache | Wie im Auftrag mit `setup-java` und `cache: maven` umgesetzt (PR #9), damit ist auch der Vergleich unten gemessen. **Abweichung seit PR #27:** `actions/cache@v6` mit `restore-keys`, weil `cache: maven` nach jeder POM-Änderung leer startet und Maven Central dann mit 429 antwortete (siehe Nachtrag unten). |
 | Testresultate | Job-Summary mit einer Tabelle aller Testklassen ([`test-summary.py`](../.github/scripts/test-summary.py)) und `actions/upload-artifact@v7` für `**/target/surefire-reports/` (auch bei rotem Build: `if: always()`) |
@@ -68,4 +68,4 @@ Zwei Läufe auf `main` (#2 und #5) scheiterten **nicht am Code**, sondern beim D
 
 ---
 
-Transkripte der Terminal-Bilder: [`a08-branch-protection.txt`](logs/a08-branch-protection.txt), [`a08-rot.txt`](logs/a08-rot.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a08-branch-protection.txt`](logs/a08-branch-protection.txt), [`a08-rot.txt`](logs/a08-rot.txt)

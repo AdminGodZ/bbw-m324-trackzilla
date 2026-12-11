@@ -15,6 +15,7 @@ import reactor.core.publisher.Mono;
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -103,6 +104,19 @@ class TicketCircuitBreakerTest {
         assertThat(ticket.getTitle()).isEqualTo("Fallback Ticket");
         assertThat(millis).isBetween(1_900L, 4_000L);
         assertThat(breaker.getMetrics().getNumberOfFailedCalls()).isEqualTo(1);
+    }
+
+    @Test
+    void unbekannteIdLiefertFehlerUndZaehltNichtAlsAusfall() {
+        when(ticketClient.getTicketById(99)).thenReturn(Mono.error(new TicketNotFoundException(99)));
+
+        for (int aufruf = 1; aufruf <= 6; aufruf++) {
+            assertThatThrownBy(() -> controller.getTicket(99).block())
+                    .isInstanceOf(TicketNotFoundException.class);
+        }
+        // ignoreExceptions: 6 unbekannte IDs öffnen den Breaker nicht und zählen nicht als Fehler
+        assertThat(breaker.getState()).isEqualTo(CircuitBreaker.State.CLOSED);
+        assertThat(breaker.getMetrics().getNumberOfFailedCalls()).isZero();
     }
 
     @Test

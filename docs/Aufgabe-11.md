@@ -56,4 +56,4 @@ Weil die Services den Header nicht zurückgeben, prüft der Test [`GatewayRoutes
 
 ---
 
-Transkripte der Terminal-Bilder: [`a11-ci.txt`](logs/a11-ci.txt), [`a11-filter.txt`](logs/a11-filter.txt), [`a11-gateway.txt`](logs/a11-gateway.txt), [`a11-pl-am.txt`](logs/a11-pl-am.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a11-ci.txt`](logs/a11-ci.txt), [`a11-filter.txt`](logs/a11-filter.txt), [`a11-gateway.txt`](logs/a11-gateway.txt), [`a11-pl-am.txt`](logs/a11-pl-am.txt)

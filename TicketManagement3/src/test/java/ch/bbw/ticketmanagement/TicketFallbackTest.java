@@ -25,6 +25,13 @@ class TicketFallbackTest {
     }
 
     @Test
+    void unbekannteIdWirdNichtDurchDenFallbackVerdeckt() {
+        StepVerifier.create(controller.getFallbackTicket(99, new TicketNotFoundException(99)))
+                .expectError(TicketNotFoundException.class)
+                .verify();
+    }
+
+    @Test
     void fallbackFunktioniertAuchBeiTimeout() {
         StepVerifier.create(controller.getFallbackTicket(42, new TimeoutException("2s überschritten")))
                 .assertNext(ticket -> assertThat(ticket.getId()).isEqualTo(42))

@@ -70,10 +70,10 @@ Quelle des Diagramms: [`img/a09-ablauf.html`](img/a09-ablauf.html)
 | Version | wie im POM, muss auf `-SNAPSHOT` enden, sonst bricht der Job ab | aus dem Tag (`versions:set`) |
 | In GitHub Packages | `1.1.0-SNAPSHOT`, jeder Push wird ein neuer Zeitstempel-Build | `1.0.1`, unveränderlich (erneuter Deploy: 409) |
 
-So kann eine Release-Version nur über einen Tag entstehen. Eine SNAPSHOT-Version kann umgekehrt nie als Release erscheinen. Würde jemand auf `main` versehentlich `1.1.0` ohne `-SNAPSHOT` einchecken, stoppt der Job mit *«Auf main muss eine -SNAPSHOT-Version stehen, Releases nur per Tag»*. Zusätzlich verhindert `concurrency: group: release`, dass zwei Releases gleichzeitig laufen.
+So kann eine Release-Version nur über einen Tag entstehen. Eine SNAPSHOT-Version kann umgekehrt nie als Release erscheinen. Würde jemand auf `main` versehentlich `1.1.0` ohne `-SNAPSHOT` einchecken, stoppt der Job mit *«Auf main muss eine -SNAPSHOT-Version stehen, Releases nur per Tag»*. Zusätzlich verhindert `concurrency: group: release`, dass zwei Releases gleichzeitig laufen. Ein laufender Release wird nie abgebrochen. Werden aber mehrere Tags kurz nacheinander gepusht, ersetzt GitHub einen noch wartenden Lauf durch den neueren. Tags darum einzeln pushen und den Lauf abwarten.
 
 **Härtung:** Nach dem Merge hing der Snapshot-Job einmal über 9 Minuten in `help:evaluate`. Im Lauf davor brauchte derselbe Schritt 3 Sekunden. Ursache war ein Download von Maven Central ohne Timeout. Seither stehen in [`.mvn/maven.config`](../.mvn/maven.config) HTTP-Timeouts (Verbindung 20 s, Anfrage 60 s) und 5 Wiederholungen für den Maven Resolver. Die Snapshot-Schritte haben zusätzlich `timeout-minutes`. Der neu gestartete Job lief in 30 s durch.
 
 ---
 
-Transkripte der Terminal-Bilder: [`a09-release-run.txt`](logs/a09-release-run.txt), [`a09-reporting-nachher.txt`](logs/a09-reporting-nachher.txt), [`a09-reporting-vorher.txt`](logs/a09-reporting-vorher.txt), [`a09-tag.txt`](logs/a09-tag.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a09-release-run.txt`](logs/a09-release-run.txt), [`a09-reporting-nachher.txt`](logs/a09-reporting-nachher.txt), [`a09-reporting-vorher.txt`](logs/a09-reporting-vorher.txt), [`a09-tag.txt`](logs/a09-tag.txt)
