@@ -1,0 +1,24 @@
+$ gh run view 48787346954 -v
+✓ v1.0.1 release · 48787346954
+Triggered via push about 3 minutes ago
+JOBS
+✓ release in 1m50s (ID 149991033336)
+  ✓ Code des Tags auschecken
+  ✓ Java 17 (Temurin) mit Maven-Cache und Server "github"
+  ✓ Maven-Distribution des Wrappers aus dem Cache
+  ✓ Maven Wrapper vorbereiten (Timeout und Wiederholung)
+  ✓ Version aus dem Tag ableiten (v1.0.1 -> 1.0.1)
+  ✓ Version in allen POMs setzen
+  ✓ Bauen und testen
+  ✓ trackzilla-common (mit Parent) nach GitHub Packages deployen
+  ✓ GitHub Release mit den Fat-JARs erstellen
+$ gh run view 48787346954 --log | grep -E "Release-Version|BUILD SUCCESS|releases/tag"
+Version aus dem Tag ableiten (v1.0.1 -> 1.0.1) | Release-Version: 1.0.1
+Version in allen POMs setzen | [INFO] BUILD SUCCESS
+Bauen und testen | [INFO] BUILD SUCCESS
+trackzilla-common (mit Parent) nach GitHub Packages deployen | [INFO] BUILD SUCCESS
+GitHub Release mit den Fat-JARs erstellen | https://github.com/AdminGodZ/bbw-m324-trackzilla/releases/tag/v1.0.1
+$ gh api /users/AdminGodZ/packages/maven/ch.clip.trackzilla-common/versions -q ".[] | .name + \"  \" + .created_at"
+1.0.1  2026-12-11T12:59:23Z
+1.1.0-SNAPSHOT  2026-12-11T12:24:41Z
+1.0.0  2026-12-11T12:23:00Z

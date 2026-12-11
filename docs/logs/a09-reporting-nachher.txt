@@ -1,0 +1,22 @@
+# v1.0.1 ist jetzt in GitHub Packages. Ohne -U bleibt der gecachte Fehlschlag bestehen:
+$ ./mvnw -B clean package
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project trackzilla-reporting: Could not resolve dependencies for project ch.clip:trackzilla-reporting:jar:1.0.0-SNAPSHOT
+[ERROR] dependency: ch.clip:trackzilla-common:jar:1.0.1 (compile)
+[ERROR]   ch.clip:trackzilla-common:jar:1.0.1 was not found in https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of github has elapsed or updates are forced
+# mit -U erzwingt Maven die erneute Auflösung:
+$ ./mvnw -B -U clean package
+[INFO] Downloading from github: …/trackzilla-common/1.0.1/trackzilla-common-1.0.1.pom
+[INFO] Downloaded from github: …/trackzilla-common/1.0.1/trackzilla-common-1.0.1.pom (1.6 kB at 1.1 kB/s)
+[INFO] Downloading from github: …/bugtracker/1.0.1/bugtracker-1.0.1.pom
+[INFO] Downloaded from github: …/bugtracker/1.0.1/bugtracker-1.0.1.pom (4.8 kB at 3.9 kB/s)
+[INFO] Downloading from github: …/trackzilla-common/1.0.1/trackzilla-common-1.0.1.jar
+[INFO] Downloaded from github: …/trackzilla-common/1.0.1/trackzilla-common-1.0.1.jar (6.3 kB at 5.5 kB/s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in ch.clip.trackzilla.reporting.PersonReportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  4.680 s
+$ ./mvnw -B -q exec:java
+TrackZilla-Report (trackzilla-common 1.0.1)
+#1 Mary Richards    SW-Engineer
+#2 Toya Stewart     UX-Engineer
