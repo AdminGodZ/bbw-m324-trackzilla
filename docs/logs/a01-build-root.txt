@@ -1,0 +1,178 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for ch.clip:bugtracker:pom:0.0.1-SNAPSHOT
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-starter-actuator:jar -> duplicate declaration of version (?) @ line 47, column 15
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] TicketManagement3                                                  [jar]
+[INFO] UserManagement3                                                    [jar]
+[INFO] ApplicationCatalog3                                                [jar]
+[INFO] api-gateway                                                        [jar]
+[INFO] bugwracker                                                         [pom]
+[INFO] 
+[INFO] ----------------------< ch.bbw:TicketManagement3 >----------------------
+[INFO] Building TicketManagement3 0.0.1-SNAPSHOT                          [1/5]
+[INFO]   from TicketManagement3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ TicketManagement3 ---
+[INFO] Deleting <projekt>/TicketManagement3/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ TicketManagement3 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ TicketManagement3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ TicketManagement3 ---
+[INFO] skip non existing resourceDirectory <projekt>/TicketManagement3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ TicketManagement3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ TicketManagement3 ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ TicketManagement3 ---
+[INFO] Building jar: <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ TicketManagement3 ---
+[INFO] Replacing main artifact <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] -----------------------< ch.bbw:UserManagement3 >-----------------------
+[INFO] Building UserManagement3 0.0.1-SNAPSHOT                            [2/5]
+[INFO]   from UserManagement3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ UserManagement3 ---
+[INFO] Deleting <projekt>/UserManagement3/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ UserManagement3 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ UserManagement3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ UserManagement3 ---
+[INFO] skip non existing resourceDirectory <projekt>/UserManagement3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ UserManagement3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ UserManagement3 ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ UserManagement3 ---
+[INFO] Building jar: <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ UserManagement3 ---
+[INFO] Replacing main artifact <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] -------------------------< ch.bbw:bugtracker >--------------------------
+[INFO] Building ApplicationCatalog3 0.0.1-SNAPSHOT                        [3/5]
+[INFO]   from ApplicationCatalog3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ bugtracker ---
+[INFO] Deleting <projekt>/ApplicationCatalog3/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bugtracker ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bugtracker ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bugtracker ---
+[INFO] skip non existing resourceDirectory <projekt>/ApplicationCatalog3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ bugtracker ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ bugtracker ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ bugtracker ---
+[INFO] Building jar: <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ bugtracker ---
+[INFO] Replacing main artifact <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ------------------------< ch.clip:api-gateway >-------------------------
+[INFO] Building api-gateway 0.0.1-SNAPSHOT                                [4/5]
+[INFO]   from api-gateway/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ api-gateway ---
+[INFO] Deleting <projekt>/api-gateway/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ api-gateway ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ api-gateway ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ api-gateway ---
+[INFO] skip non existing resourceDirectory <projekt>/api-gateway/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ api-gateway ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ api-gateway ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ api-gateway ---
+[INFO] Building jar: <projekt>/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ api-gateway ---
+[INFO] Replacing main artifact <projekt>/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] -------------------------< ch.clip:bugtracker >-------------------------
+[INFO] Building bugwracker 0.0.1-SNAPSHOT                                 [5/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ bugtracker ---
+[INFO] 
+[INFO] --- asciidoctor:2.2.1:process-asciidoc (generate-docs) @ bugtracker ---
+[INFO] sourceDirectory <projekt>/src/docs/asciidoc does not exist
+[INFO] sourceDirectory <projekt>/src/asciidoc does not exist
+[INFO] sourceDirectory <projekt>/src/main/asciidoc does not exist
+[INFO] No sourceDirectory found. Skipping processing
+[INFO] 
+[INFO] --- spring-boot:3.1.5:repackage (repackage) @ bugtracker ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for bugwracker 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] TicketManagement3 .................................. SUCCESS [  1.216 s]
+[INFO] UserManagement3 .................................... SUCCESS [  0.272 s]
+[INFO] ApplicationCatalog3 ................................ SUCCESS [  0.277 s]
+[INFO] api-gateway ........................................ SUCCESS [  0.210 s]
+[INFO] bugwracker ......................................... SUCCESS [ 12.593 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.809 s
+[INFO] Finished at: 2026-12-11T08:59:38+01:00
+[INFO] ------------------------------------------------------------------------

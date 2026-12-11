@@ -1,0 +1,105 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ch.bbw:TicketManagement3 >----------------------
+[INFO] Building TicketManagement3 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ TicketManagement3 ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ TicketManagement3 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ TicketManagement3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ TicketManagement3 ---
+[INFO] skip non existing resourceDirectory <projekt>/TicketManagement3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ TicketManagement3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ TicketManagement3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ch.bbw.ticketmanagement.TicketServiceTest
+08:58:20.508 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ch.bbw.ticketmanagement.TicketServiceTest]: TicketServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:58:20.540 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ch.bbw.ticketmanagement.TicketApplication for test class ch.bbw.ticketmanagement.TicketServiceTest
+08:58:20.579 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.3)
+
+2026-12-11T08:58:20.663+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketServiceTest   : Starting TicketServiceTest using Java 17.0.21.1 with PID 97285 (started by timheld in <projekt>/TicketManagement3)
+2026-12-11T08:58:20.664+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketServiceTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T08:58:20.890+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.893+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.903+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.907+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.910+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.914+01:00 DEBUG 97285 --- [ticket-management-service] [           main] i.g.r.s.u.RxJava2OnClasspathCondition    : RxJava2 related Aspect extensions are not activated, because RxJava2 is not on the classpath.
+2026-12-11T08:58:20.973+01:00  INFO 97285 --- [ticket-management-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T08:58:21.013+01:00  INFO 97285 --- [ticket-management-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 1 JPA repository interface.
+2026-12-11T08:58:21.140+01:00  INFO 97285 --- [ticket-management-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=eb88bb31-c060-3695-b02e-4a078a97b127
+2026-12-11T08:58:21.249+01:00  WARN 97285 --- [ticket-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-11T08:58:21.251+01:00  WARN 97285 --- [ticket-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:21.253+01:00  WARN 97285 --- [ticket-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-11T08:58:21.254+01:00  WARN 97285 --- [ticket-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactorDeferringLoadBalancerFilterConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:21.255+01:00  WARN 97285 --- [ticket-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'reactorDeferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [loadBalancerWebClientBuilderBeanPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:21.311+01:00  INFO 97285 --- [ticket-management-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T08:58:21.358+01:00  INFO 97285 --- [ticket-management-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d07fb111-ae8f-4944-b16a-7a8928f76cde user=SA
+2026-12-11T08:58:21.359+01:00  INFO 97285 --- [ticket-management-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T08:58:21.372+01:00  INFO 97285 --- [ticket-management-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T08:58:21.384+01:00  INFO 97285 --- [ticket-management-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-11T08:58:21.392+01:00  INFO 97285 --- [ticket-management-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T08:58:21.470+01:00  INFO 97285 --- [ticket-management-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T08:58:21.699+01:00  INFO 97285 --- [ticket-management-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T08:58:21.708+01:00  INFO 97285 --- [ticket-management-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T08:58:22.032+01:00  WARN 97285 --- [ticket-management-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-11T08:58:22.612+01:00  INFO 97285 --- [ticket-management-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-11T08:58:22.640+01:00  WARN 97285 --- [ticket-management-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-11T08:58:22.645+01:00  INFO 97285 --- [ticket-management-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 29 endpoints beneath base path '/actuator'
+2026-12-11T08:58:22.688+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketServiceTest   : Started TicketServiceTest in 2.113 seconds (process running for 2.38)
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 1
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 2
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 3
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 4
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 5
+2026-12-11T08:58:22.732+01:00  INFO 97285 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Saved Ticket id: 6
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-11T08:58:22.967+01:00 ERROR 97285 --- [ticket-management-service] [           main] c.b.t.TicketRestController               : Ticket service is down: Service is down
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.515 s -- in ch.bbw.ticketmanagement.TicketServiceTest
+[INFO] Running ch.bbw.ticketmanagement.TicketManagement3ApplicationTests
+2026-12-11T08:58:22.979+01:00  INFO 97285 --- [ticket-management-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [ch.bbw.ticketmanagement.TicketManagement3ApplicationTests]: TicketManagement3ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-11T08:58:22.980+01:00  INFO 97285 --- [ticket-management-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration ch.bbw.ticketmanagement.TicketApplication for test class ch.bbw.ticketmanagement.TicketManagement3ApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ch.bbw.ticketmanagement.TicketManagement3ApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ TicketManagement3 ---
+[INFO] Building jar: <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ TicketManagement3 ---
+[INFO] Replacing main artifact <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.607 s
+[INFO] Finished at: 2026-12-11T08:58:23+01:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,86 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< ch.bbw:UserManagement3 >-----------------------
+[INFO] Building UserManagement3 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ UserManagement3 ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ UserManagement3 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ UserManagement3 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ UserManagement3 ---
+[INFO] skip non existing resourceDirectory <projekt>/UserManagement3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ UserManagement3 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ UserManagement3 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ch.clip.usermanagement.UserManagement3ApplicationTests
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+08:58:10.975 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ch.clip.usermanagement.UserManagement3ApplicationTests]: UserManagement3ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:58:11.002 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ch.clip.usermanagement.UserApplication for test class ch.clip.usermanagement.UserManagement3ApplicationTests
+08:58:11.040 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.3)
+
+2026-12-11T08:58:11.128+01:00  INFO 97093 --- [user-management-service] [           main] c.c.u.UserManagement3ApplicationTests    : Starting UserManagement3ApplicationTests using Java 17.0.21.1 with PID 97093 (started by timheld in <projekt>/UserManagement3)
+2026-12-11T08:58:11.128+01:00  INFO 97093 --- [user-management-service] [           main] c.c.u.UserManagement3ApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T08:58:11.379+01:00  INFO 97093 --- [user-management-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T08:58:11.417+01:00  INFO 97093 --- [user-management-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 36 ms. Found 1 JPA repository interface.
+2026-12-11T08:58:11.498+01:00  INFO 97093 --- [user-management-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3215a186-1c9f-3342-a8ca-5c3f8e8d34f0
+2026-12-11T08:58:11.578+01:00  WARN 97093 --- [user-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-11T08:58:11.579+01:00  WARN 97093 --- [user-management-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:11.619+01:00  INFO 97093 --- [user-management-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T08:58:11.672+01:00  INFO 97093 --- [user-management-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:044fa33c-6cee-4486-8794-aa75bbd6dc69 user=SA
+2026-12-11T08:58:11.672+01:00  INFO 97093 --- [user-management-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T08:58:11.684+01:00  INFO 97093 --- [user-management-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T08:58:11.697+01:00  INFO 97093 --- [user-management-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-11T08:58:11.705+01:00  INFO 97093 --- [user-management-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T08:58:11.771+01:00  INFO 97093 --- [user-management-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T08:58:11.984+01:00  INFO 97093 --- [user-management-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T08:58:11.993+01:00  INFO 97093 --- [user-management-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T08:58:12.136+01:00  WARN 97093 --- [user-management-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-11T08:58:12.516+01:00  INFO 97093 --- [user-management-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-11T08:58:12.533+01:00  WARN 97093 --- [user-management-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-11T08:58:12.536+01:00  INFO 97093 --- [user-management-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T08:58:12.565+01:00  INFO 97093 --- [user-management-service] [           main] c.c.u.UserManagement3ApplicationTests    : Started UserManagement3ApplicationTests in 1.529 seconds (process running for 1.79)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.895 s -- in ch.clip.usermanagement.UserManagement3ApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ UserManagement3 ---
+[INFO] Building jar: <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ UserManagement3 ---
+[INFO] Replacing main artifact <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.485 s
+[INFO] Finished at: 2026-12-11T08:58:16+01:00
+[INFO] ------------------------------------------------------------------------

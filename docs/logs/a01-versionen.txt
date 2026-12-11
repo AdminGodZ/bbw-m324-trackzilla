@@ -1,0 +1,18 @@
+$ java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)
+OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)
+
+$ mvn -v
+Apache Maven 3.10.3 (4234abdc589185140e07bdddc1df8641e20288df)
+Maven home: /opt/homebrew/Cellar/maven/3.10.3/libexec
+Java version: 17.0.21.1, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home
+Default locale: en_US, platform encoding: UTF-8, time zone: Europe/Zurich
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"
+
+$ ./mvnw -v
+Apache Maven 3.9.5 (57804ffe001d7215b5e7bcb531cf83df38f93546)
+Maven home: ~/.m2/wrapper/dists/apache-maven-3.9.5-bin/32db9c34/apache-maven-3.9.5
+Java version: 17.0.21.1, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk@17/17.0.21.1/libexec/openjdk.jdk/Contents/Home
+Default locale: en_US, platform encoding: UTF-8
+OS name: "mac os x", version: "27.2.1", arch: "aarch64", family: "mac"

@@ -1,0 +1,17 @@
+$ ./mvnw -B clean package -DskipTests
+[WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.springframework.boot:spring-boot-starter-actuator:jar -> duplicate declaration of version (?)
+[INFO] Reactor Summary for bugwracker 0.0.1-SNAPSHOT:
+[INFO] TicketManagement3 .................................. SUCCESS [  1.216 s]
+[INFO] UserManagement3 .................................... SUCCESS [  0.272 s]
+[INFO] ApplicationCatalog3 ................................ SUCCESS [  0.277 s]
+[INFO] api-gateway ........................................ SUCCESS [  0.210 s]
+[INFO] bugwracker ......................................... SUCCESS [ 12.593 s]
+[INFO] BUILD SUCCESS
+$ grep -c "<module>" pom.xml
+4
+$ grep -A2 "<parent>" */pom.xml | grep artifactId
+ApplicationCatalog3/pom.xml- <artifactId>spring-boot-starter-parent</artifactId>
+TicketManagement3/pom.xml- <artifactId>spring-boot-starter-parent</artifactId>
+UserManagement3/pom.xml- <artifactId>spring-boot-starter-parent</artifactId>
+api-gateway/pom.xml- <artifactId>spring-boot-starter-parent</artifactId>
+eureka-server/pom.xml- <artifactId>spring-boot-starter-parent</artifactId>
