@@ -40,6 +40,12 @@
     <!-- Nur Versionen, keine Abhängigkeiten: die Module wählen selbst, was sie brauchen -->
     <dependencyManagement>
         <dependencies>
+            <!-- interne Library: Version nur hier, immer gleich wie das Projekt -->
+            <dependency>
+                <groupId>ch.clip</groupId>
+                <artifactId>trackzilla-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>

@@ -1,0 +1,17 @@
+$ rm -rf ~/.m2/repository/ch/clip
+$ cd TicketManagement3 && ../mvnw -B package -DskipTests
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project TicketManagement3: Could not resolve dependencies for project ch.clip:TicketManagement3:jar:0.0.1-SNAPSHOT
+[ERROR] dependency: ch.clip:trackzilla-common:jar:0.0.1-SNAPSHOT (compile)
+[ERROR]   Could not find artifact ch.clip:trackzilla-common:jar:0.0.1-SNAPSHOT
+# nur die Library installieren, ohne Parent (-am fehlt)
+$ ./mvnw -B -q -pl trackzilla-common install -DskipTests
+$ cd TicketManagement3 && ../mvnw -B package -DskipTests
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project TicketManagement3: Could not collect dependencies for project ch.clip:TicketManagement3:jar:0.0.1-SNAPSHOT
+[ERROR] Failed to read artifact descriptor for ch.clip:trackzilla-common:jar:0.0.1-SNAPSHOT
+[ERROR]   Caused by: The following artifacts could not be resolved: ch.clip:bugtracker:pom:0.0.1-SNAPSHOT
+# Library mit Parent installieren
+$ ./mvnw -B -q -pl trackzilla-common -am install -DskipTests
+$ cd TicketManagement3 && ../mvnw -B package -DskipTests
+[INFO] BUILD SUCCESS

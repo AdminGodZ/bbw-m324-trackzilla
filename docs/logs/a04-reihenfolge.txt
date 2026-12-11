@@ -1,0 +1,30 @@
+$ ./mvnw -B clean verify | grep -A9 "Reactor Build Order"
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] trackzilla                                                         [pom]
+[INFO] trackzilla-common                                                  [jar]
+[INFO] eureka-server                                                      [jar]
+[INFO] UserManagement3                                                    [jar]
+[INFO] TicketManagement3                                                  [jar]
+[INFO] ApplicationCatalog3                                                [jar]
+[INFO] api-gateway                                                        [jar]
+[INFO] 
+# Test: trackzilla-common in <modules> ans Ende verschoben
+$ grep "<module>" pom.xml
+        <module>eureka-server</module>
+        <module>UserManagement3</module>
+        <module>TicketManagement3</module>
+        <module>ApplicationCatalog3</module>
+        <module>api-gateway</module>
+        <module>trackzilla-common</module>
+$ ./mvnw -B validate | grep -A9 "Reactor Build Order"
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] trackzilla                                                         [pom]
+[INFO] eureka-server                                                      [jar]
+[INFO] trackzilla-common                                                  [jar]
+[INFO] UserManagement3                                                    [jar]
+[INFO] TicketManagement3                                                  [jar]
+[INFO] ApplicationCatalog3                                                [jar]
+[INFO] api-gateway                                                        [jar]
+[INFO] 

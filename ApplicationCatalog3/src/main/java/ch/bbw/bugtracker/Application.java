@@ -1,5 +1,7 @@
 package ch.bbw.bugtracker;
 
+import ch.clip.trackzilla.common.PersonDto;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -19,11 +21,10 @@ public class Application {
     @Column(name = "owner_id", nullable = false)
     private Integer owner_id;
 
+    /** Besitzer der Applikation (gemeinsamer Datentyp aus trackzilla-common, wird nicht persistiert). */
     @Transient
-    private String ownerName;
-
-    @Transient
-    private String ownerRole;
+    @JsonIgnore
+    private PersonDto owner;
 
     public Application() {
     }
@@ -41,8 +42,7 @@ public class Application {
         this.name = name;
         this.owner_id = owner_id;
         this.description = description;
-        this.ownerRole = ownerRole;
-        this.ownerName = ownerName;
+        this.owner = toPerson(owner_id, ownerName, ownerRole);
     }
 
     public Integer getId() {
@@ -84,24 +84,35 @@ public class Application {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", owner=" + owner_id +
-                ", ownerName='" + ownerName + '\'' +
+                ", ownerName='" + getOwnerName() + '\'' +
                 ", description='" + description + '\'' +
                 '}';
     }
 
-    public void setOwnerName(String name) {
-        this.ownerName = name;
+    public PersonDto getOwner() {
+        return owner;
     }
 
+    public void setOwner(PersonDto owner) {
+        this.owner = owner;
+    }
+
+    /** REST-Feld "ownerName" bleibt unverändert, kommt aber aus PersonDto. */
     public String getOwnerName() {
-        return ownerName;
+        return owner == null ? null : owner.fullName();
     }
 
-    public void setOwnerRole(String role) {
-        this.ownerRole = role;
-    }
-
+    /** REST-Feld "ownerRole" bleibt unverändert, kommt aber aus PersonDto. */
     public String getOwnerRole() {
-        return ownerRole;
+        return owner == null ? null : owner.role();
+    }
+
+    /** Baut aus "Vorname Nachname" ein PersonDto. */
+    private static PersonDto toPerson(Integer id, String fullName, String role) {
+        if (fullName == null) {
+            return new PersonDto(id, null, null, role);
+        }
+        String[] parts = fullName.strip().split("\\s+", 2);
+        return new PersonDto(id, parts[0], parts.length > 1 ? parts[1] : null, role);
     }
 }
