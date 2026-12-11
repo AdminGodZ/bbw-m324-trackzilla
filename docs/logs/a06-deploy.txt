@@ -1,0 +1,17 @@
+$ git describe --tags
+v1.0.0
+$ ./mvnw -B -pl trackzilla-common -am deploy
+[INFO] Uploading to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/1.0.0/bugtracker-1.0.0.pom
+[INFO] Uploaded to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/1.0.0/bugtracker-1.0.0.pom
+[INFO] Uploading to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/maven-metadata.xml
+[INFO] Uploaded to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/maven-metadata.xml
+[INFO] Uploading to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.pom
+[INFO] Uploaded to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.pom
+[INFO] Uploading to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.jar
+[INFO] Uploaded to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.jar
+[INFO] Uploading to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/maven-metadata.xml
+[INFO] Uploaded to github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/maven-metadata.xml
+[INFO] Reactor Summary for trackzilla 1.0.0:
+[INFO] trackzilla ......................................... SUCCESS [  6.629 s]
+[INFO] trackzilla-common .................................. SUCCESS [ 11.172 s]
+[INFO] BUILD SUCCESS

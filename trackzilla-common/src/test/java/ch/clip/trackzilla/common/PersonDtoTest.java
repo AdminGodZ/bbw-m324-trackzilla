@@ -26,4 +26,19 @@ class PersonDtoTest {
                 .isEqualTo(new PersonDto(1, "Mary", "Richards", "SW-Engineer"))
                 .hasSameHashCodeAs(new PersonDto(1, "Mary", "Richards", "SW-Engineer"));
     }
+
+    @Test
+    void konstruktorAusVersion100SetztKeineEmail() {
+        PersonDto person = new PersonDto(1, "Mary", "Richards", "SW-Engineer");
+
+        assertThat(person.email()).isNull();
+        assertThat(person).isEqualTo(new PersonDto(1, "Mary", "Richards", "SW-Engineer", null));
+    }
+
+    @Test
+    void emailWirdUebernommen() {
+        PersonDto person = new PersonDto(1, "Mary", "Richards", "SW-Engineer", "mary.richards@trackzilla.ch");
+
+        assertThat(person.email()).isEqualTo("mary.richards@trackzilla.ch");
+    }
 }
