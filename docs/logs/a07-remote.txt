@@ -1,0 +1,16 @@
+$ rm -rf ~/.m2/repository/ch/clip
+$ ./mvnw -B -U clean package | grep -E "from github|Tests run:|PersonDto aus|BUILD"
+[INFO] Downloading from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.pom
+[INFO] Downloaded from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.pom
+[INFO] Downloading from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/1.0.0/bugtracker-1.0.0.pom
+[INFO] Downloaded from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/bugtracker/1.0.0/bugtracker-1.0.0.pom
+[INFO] Downloading from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.jar
+[INFO] Downloaded from github: https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla/ch/clip/trackzilla-common/1.0.0/trackzilla-common-1.0.0.jar
+PersonDto aus trackzilla-common 1.0.0: PersonDto[id=1, firstName=Mary, lastName=Richards, role=SW-Engineer]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+$ ./mvnw -B -q exec:java
+TrackZilla-Report (trackzilla-common 1.0.0)
+#1 Mary Richards    SW-Engineer
+#2 Toya Stewart     UX-Engineer
+PersonDto[id=1, firstName=Mary, lastName=Richards, role=SW-Engineer]

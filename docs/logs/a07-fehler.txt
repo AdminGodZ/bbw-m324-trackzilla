@@ -1,0 +1,22 @@
+# Fehlerfall 1: falsche id im <repository> (gh statt github)
+$ ./mvnw -B -U clean package
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project trackzilla-reporting: Could not collect dependencies for project ch.clip:trackzilla-reporting:jar:1.0.0-SNAPSHOT
+[ERROR] Failed to read artifact descriptor for ch.clip:trackzilla-common:jar:1.0.0
+[ERROR]   Caused by: The following artifacts could not be resolved: ch.clip:trackzilla-common:pom:1.0.0 (absent): Could not transfer artifact ch.clip:trackzilla-common:po
+m:1.0.0 from/to gh (https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla): status code: 401, reason phrase: Unauthorized (401)
+
+# Fehlerfall 2: ungültiges Token (simuliert ein abgelaufenes Token, eigene settings-Datei)
+$ ./mvnw -B -U -s settings-abgelaufen.xml clean package
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project trackzilla-reporting: Could not collect dependencies for project ch.clip:trackzilla-reporting:jar:1.0.0-SNAPSHOT
+[ERROR] Failed to read artifact descriptor for ch.clip:trackzilla-common:jar:1.0.0
+[ERROR]   Caused by: The following artifacts could not be resolved: ch.clip:trackzilla-common:pom:1.0.0 (absent): Could not transfer artifact ch.clip:trackzilla-common:po
+m:1.0.0 from/to github (https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla): status code: 401, reason phrase: Unauthorized (401)
+
+# Fehlerfall 3: Version, die es nicht gibt
+$ ./mvnw -B -U clean package -Dtrackzilla-common.version=9.9.9
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project trackzilla-reporting: Could not resolve dependencies for project ch.clip:trackzilla-reporting:jar:1.0.0-SNAPSHOT
+[ERROR]   Could not find artifact ch.clip:trackzilla-common:jar:9.9.9 in github (https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla)
+[ERROR]   Could not find artifact ch.clip:trackzilla-common:jar:9.9.9 in central (https://repo.maven.apache.org/maven2)
