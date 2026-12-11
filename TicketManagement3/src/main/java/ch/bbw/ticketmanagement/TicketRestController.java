@@ -36,6 +36,9 @@ public class TicketRestController {
     @Autowired
     private UserClient userClient;
 
+    @Autowired
+    private TicketClient ticketClient;
+
 
     // so the full route is /api/v1/tickets
     @RequestMapping("/tickets")
@@ -62,13 +65,12 @@ public class TicketRestController {
     public Mono<Ticket> getTicket(@PathVariable Integer id) throws InterruptedException {
         log.info("Calling Ticket Service to get ticket with id: {}", id);
 
-        return userClient.getUserById(id)
-                .doOnNext(user -> log.info("User: {}", user))
-                .then(webClientBuilder.build()
-                        .get()
-                        .uri("http://ticket-management-service/tickets/{id}", id)
-                        .retrieve()
-                        .bodyToMono(Ticket.class));
+        // Fix 1.0.1: zuerst das Ticket laden, dann die zuständige Person über ticket.personId
+        // (vorher wurde fälschlicherweise die Ticket-ID als Personen-ID verwendet)
+        return ticketClient.getTicketById(id)
+                .flatMap(ticket -> userClient.getUserById(ticket.getPersonId())
+                        .doOnNext(user -> log.info("User: {}", user))
+                        .thenReturn(ticket));
     }
 
     @RequestMapping("/tickets-slow/{id}")
