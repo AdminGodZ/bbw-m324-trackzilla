@@ -41,6 +41,15 @@ jobs:
           server-username-env-var: GITHUB_ACTOR
           server-password-env-var: GITHUB_TOKEN
 
+      - name: Maven-Distribution des Wrappers aus dem Cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Maven Wrapper vorbereiten (Timeout und Wiederholung)
+        run: .github/scripts/mvnw-warmup.sh
+
       - name: Version aus dem Tag ableiten (v1.0.1 -> 1.0.1)
         id: version
         run: |
