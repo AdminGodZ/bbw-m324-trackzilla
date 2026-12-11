@@ -15,9 +15,10 @@ updates:
       # Major-Sprung auf Spring Boot 4 ist ein eigenes Migrationsprojekt
       - dependency-name: 'org.springframework.boot:*'
         update-types: ['version-update:semver-major']
-      # Spring Cloud 2026.x ist der Release-Train für Spring Boot 4 (siehe geschlossener PR #19)
+      # Spring Cloud 2025.1 (Oakwood) und 2026.x sind die Release-Trains für Spring Boot 4
+      # (siehe geschlossene PRs #19 und #24). Patches 2025.0.x kommen weiterhin.
       - dependency-name: 'org.springframework.cloud:spring-cloud-dependencies'
-        update-types: ['version-update:semver-major']
+        versions: ['>= 2025.1.0']
 
   - package-ecosystem: github-actions
     directory: /
