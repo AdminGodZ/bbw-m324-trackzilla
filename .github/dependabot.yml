@@ -1,0 +1,22 @@
+# Dependabot (Aufgabe 10, Erweiterung): prüft wöchentlich Maven-Abhängigkeiten und GitHub Actions.
+# Sicherheitsmeldungen (Dependabot alerts) sind zusätzlich in den Repository-Einstellungen aktiviert.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Spring Boot / Spring Cloud nur gemeinsam aktualisieren (Release-Train passend zur Boot-Version)
+      spring:
+        patterns: ['org.springframework*']
+    ignore:
+      # Major-Sprung auf Spring Boot 4 ist ein eigenes Migrationsprojekt
+      - dependency-name: 'org.springframework.boot:*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

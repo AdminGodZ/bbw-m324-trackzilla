@@ -13,6 +13,8 @@
     <description>Microservice: Tickets (ticket-management-service)</description>
 
     <properties>
+        <!-- Ziel des OCI-Images, in CI per -Dimage.repository=... überschreibbar -->
+        <image.repository>ghcr.io/admingodz/trackzilla-ticketmanagement3</image.repository>
         <!-- Fat-JAR einer Anwendung: wird nicht in GitHub Packages veröffentlicht -->
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
@@ -83,6 +85,16 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- OCI-Image per Cloud Native Buildpacks (spring-boot:build-image), kein Dockerfile -->
+                    <image>
+                        <name>${image.repository}:${project.version}</name>
+                        <env>
+                            <!-- Label org.opencontainers.image.source: verknüpft das Image auf ghcr.io mit dem Repository -->
+                            <BP_OCI_SOURCE>https://github.com/AdminGodZ/bbw-m324-trackzilla</BP_OCI_SOURCE>
+                        </env>
+                    </image>
+                </configuration>
             </plugin>
         </plugins>
     </build>
