@@ -13,6 +13,11 @@
     <name>ApplicationCatalog3</name>
     <description>Microservice: Applikationen (application-catalog-service)</description>
 
+    <properties>
+        <!-- Fat-JAR einer Anwendung: wird nicht in GitHub Packages veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>ch.clip</groupId>

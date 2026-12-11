@@ -28,6 +28,21 @@
         <module>api-gateway</module>
     </modules>
 
+    <!-- Ziel für mvn deploy: GitHub Packages (Maven-Registry des Repositories).
+         Die id "github" muss zum <server> in ~/.m2/settings.xml bzw. zu server-id in setup-java passen. -->
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages – AdminGodZ/bbw-m324-trackzilla</name>
+            <url>https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla</url>
+        </repository>
+        <snapshotRepository>
+            <id>github</id>
+            <name>GitHub Packages – AdminGodZ/bbw-m324-trackzilla</name>
+            <url>https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla</url>
+        </snapshotRepository>
+    </distributionManagement>
+
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

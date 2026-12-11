@@ -12,6 +12,11 @@
     <name>eureka-server</name>
     <description>Service-Registry (Netflix Eureka) für TrackZilla</description>
 
+    <properties>
+        <!-- Fat-JAR einer Anwendung: wird nicht in GitHub Packages veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
