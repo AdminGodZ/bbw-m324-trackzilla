@@ -1,11 +1,19 @@
-# Test: requireJavaVersion temporär auf [21,) gesetzt, Build läuft mit Java 17
+# Mindestversionen sind Properties im Parent (trackzilla.min.java=17, trackzilla.min.maven=3.9)
 $ ./mvnw -B -N validate | grep -E "Rule|TrackZilla|BUILD"
-[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
-[INFO] BUILD FAILURE
-[ERROR] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion failed with message:
-[ERROR] TrackZilla braucht mindestens Java 17.
-# Regel wieder auf [17,) zurückgesetzt
-$ ./mvnw -B -N validate | grep -E "Rule|BUILD"
 [INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
 [INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
 [INFO] BUILD SUCCESS
+
+# Test 1: Java 21 verlangen, der Build läuft mit Java 17
+$ ./mvnw -B -N validate -Dtrackzilla.min.java=21 | grep -E "Rule|TrackZilla|BUILD"
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[ERROR] BUILD FAILURE
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion failed with message:
+[ERROR] TrackZilla braucht mindestens Java 21.
+
+# Test 2: Maven 4.0 verlangen, der Wrapper liefert Maven 3.10.3
+$ ./mvnw -B -N validate -Dtrackzilla.min.maven=4.0 | grep -E "Rule|TrackZilla|BUILD"
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[ERROR] BUILD FAILURE
+[ERROR] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion failed with message:
+[ERROR] TrackZilla braucht mindestens Maven 4.0 (./mvnw verwenden).

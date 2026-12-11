@@ -4,6 +4,8 @@ Ausgangslage: Vorlage `bbwlc/m324-bugtracker-Vorlage` (Commit `a04b055`), unver�
 Umgebung: OpenJDK 17.0.21, Maven Wrapper 3.9.5 (Root) bzw. 3.9.7 (Module), macOS arm64.
 Rohdaten: [`logs/a01-versionen.txt`](logs/a01-versionen.txt), [`logs/a01-build-*.txt`](logs/), [`tree-*.txt`](.).
 
+![PR #1 auf GitHub: Ist-Analyse als eigener Branch, gemergt](img/a01-github-pr.png)
+
 ## Module der Vorlage
 
 | Modul | groupId:artifactId | packaging | parent | Spring Boot | Port | spring.application.name |
@@ -66,3 +68,7 @@ Das sind Kandidaten für eine zentrale Versionsverwaltung im Parent. Sie gehöre
 - **Resource-Filtering** für `application*.properties/yml` mit `@…@`-Platzhaltern.
 
 Die `<dependencies>` selbst werden nicht von `spring-boot-starter-parent` geerbt, nur deren Versionen.
+
+---
+
+Transkripte der Terminal-Bilder: [`a01-build-ApplicationCatalog3.txt`](logs/a01-build-ApplicationCatalog3.txt), [`a01-build-TicketManagement3.txt`](logs/a01-build-TicketManagement3.txt), [`a01-build-UserManagement3.txt`](logs/a01-build-UserManagement3.txt), [`a01-build-api-gateway.txt`](logs/a01-build-api-gateway.txt), [`a01-build-eureka-server.txt`](logs/a01-build-eureka-server.txt), [`a01-build-root.txt`](logs/a01-build-root.txt), [`a01-shot-root.txt`](logs/a01-shot-root.txt), [`a01-shot.txt`](logs/a01-shot.txt), [`a01-versionen.txt`](logs/a01-versionen.txt)

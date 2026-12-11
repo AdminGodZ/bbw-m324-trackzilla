@@ -2,6 +2,8 @@
 
 Code: [`TicketRestController`](../TicketManagement3/src/main/java/ch/bbw/ticketmanagement/TicketRestController.java) · Konfiguration: [`application.properties`](../TicketManagement3/src/main/resources/application.properties) · PR #22
 
+![PR #22 auf GitHub: Circuit Breaker, Time Limiter und Gateway-Fallback, alle Checks grün](img/a12-github-pr.png)
+
 ## Umsetzung
 
 | Anforderung | Umsetzung |
@@ -10,13 +12,17 @@ Code: [`TicketRestController`](../TicketManagement3/src/main/java/ch/bbw/ticketm
 | Annotation | `@CircuitBreaker(name = "ticket-service-cb", fallbackMethod = "getFallbackTicket")` an `getTicket(Integer id)` |
 | Fallback | `getFallbackTicket(Integer id, Throwable ex)`: dieselben Parameter plus `Throwable`, liefert `Mono<Ticket>` mit Titel «Fallback Ticket» |
 | Konfiguration | `slidingWindowSize=10`, `minimumNumberOfCalls=5`, `failureRateThreshold=50`, `waitDurationInOpenState=10s`, `permittedNumberOfCallsInHalfOpenState=3`, `resilience4j.timelimiter…timeoutDuration=2s` |
-| Actuator | `management.endpoints.web.exposure.include=*` (enthält `/actuator/circuitbreakers`), Health-Indikator aktiv |
+| Actuator | `management.endpoints.web.exposure.include=health,info,circuitbreakers,circuitbreakerevents`: nur die nötigen Endpunkte, nicht `env` oder `heapdump` (bis PR #30 stand hier `*`). Health-Indikator aktiv. |
 
 Gefundene Fehler in der Vorlage (behoben in PR #22):
 
 - **Time Limiter ohne Wirkung:** `@CircuitBreaker` allein wendet `timeoutDuration=2s` nicht an. `/tickets-slow/1` brauchte gemessen 5,03 s, und es gab keine einzige Time-Limiter-Meldung. Erst `@TimeLimiter(name = "ticket-service-cb")` bricht nach 2 s ab (Test unten).
 - `getTicketSlow` verwies auf die nicht existierende Fallback-Methode `getFallbackTicketsMono`.
 - `/api/v1/tickets` las die HAL-Antwort von Spring Data REST als einzelnes `Ticket` und lieferte ein Objekt mit lauter `null`.
+
+Nachgeprüft am laufenden Service (PR #30): `health` und `circuitbreakers` antworten, `env`, `heapdump` und `configprops` nicht (404). Im selben Lauf liefert `GET /api/v1/{id}` das gemeinsame `TicketDto` und bei einer unbekannten ID eine `ErrorResponse` (siehe Aufgabe 04):
+
+![Actuator-Freigabe und TicketDto](img/a12-actuator-freigabe.png)
 
 ## Ausfall von UserManagement3
 
@@ -72,7 +78,7 @@ Es gibt **keinen Fehler** beim Start. Resilience4j legt für einen unbekannten N
 - Der Breaker öffnet aber erst nach 100 Aufrufen statt nach 5. Er schützt den Service also kaum, und die konfigurierten Werte sind wirkungslos.
 - Unter `/actuator/circuitbreakers` erscheinen zwei Instanzen. Die konfigurierte bleibt mit 0 Aufrufen stehen.
 
-Gegenmittel: Ein Test liest die Konfiguration über den Namen aus der Registry und prüft die erwarteten Werte. Bei uns übernimmt das `konfigurationAusApplicationPropertiesIstAktiv`, ein Tippfehler in der Konfiguration macht ihn rot. Zusätzlich kann der Name im Code als Konstante (`static final String`) stehen, damit alle Annotationen denselben Wert nutzen.
+Gegenmittel: Ein Test liest die Konfiguration über den Namen aus der Registry und prüft die erwarteten Werte. In TrackZilla übernimmt das `konfigurationAusApplicationPropertiesIstAktiv`, ein Tippfehler in der Konfiguration macht ihn rot. Zusätzlich kann der Name im Code als Konstante (`static final String`) stehen, damit alle Annotationen denselben Wert nutzen.
 
 ## Erweiterung: Circuit Breaker als Gateway-Filter
 
@@ -93,3 +99,7 @@ Wirkung bei gestopptem Ticket-Service: Die Route mit Filter liefert die verstän
 ![Gateway-Fallback](img/a12-gateway-fallback.png)
 
 Die beiden Breaker ergänzen sich: `ticket-service-cb` schützt den Ticket-Service vor einem ausgefallenen User-Service und liefert ein Ersatz-Ticket. `gateway-ticket-cb` schützt die Clients, wenn der Ticket-Service selbst fehlt. Der Time Limiter im Gateway (3 s) liegt bewusst über dem des Ticket-Service (2 s), sonst würde das Gateway abbrechen, bevor der Service seinen eigenen Fallback liefern kann.
+
+---
+
+Transkripte der Terminal-Bilder: [`a12-actuator-freigabe.txt`](logs/a12-actuator-freigabe.txt), [`a12-actuator.txt`](logs/a12-actuator.txt), [`a12-ausfall.txt`](logs/a12-ausfall.txt), [`a12-gateway-fallback.txt`](logs/a12-gateway-fallback.txt), [`a12-log.txt`](logs/a12-log.txt), [`a12-tests.txt`](logs/a12-tests.txt)

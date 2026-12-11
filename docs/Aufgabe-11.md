@@ -2,6 +2,8 @@
 
 Modul: [`api-gateway`](../api-gateway) · Konfiguration: [`application.yml`](../api-gateway/src/main/resources/application.yml) · Einbindung in den Parent: PR #5 · Routen, Filter, Tests: PR #18
 
+![PR #18 auf GitHub: Gateway-Routen, Filter und Tests, alle Checks grün](img/a11-github-pr.png)
+
 ## Modul im Multi-Modul-Build
 
 | Anforderung | Umsetzung |
@@ -51,3 +53,7 @@ Der CI-Lauf von PR #18 baut `api-gateway` im Reactor mit und führt die neuen Ga
 ![Filter](img/a11-filter.png)
 
 Weil die Services den Header nicht zurückgeben, prüft der Test [`GatewayRoutesTest`](../api-gateway/src/test/java/ch/clip/api_gateway/GatewayRoutesTest.java) die Wirkung. Er startet das Gateway mit den echten Routen aus `application.yml`, ein Stub-HTTP-Server spielt die drei Services, und der `SimpleDiscoveryClient` löst die `lb://`-Namen auf den Stub auf. Geprüft wird: Alle Routen kommen mit dem richtigen Pfad an, der Stub empfängt `X-Gateway: trackzilla-api-gateway`, `/api/tickets/1` kommt als `/api/v1/tickets/1` an, und unbekannte Pfade liefern 404. Die Tests laufen in der CI mit.
+
+---
+
+Transkripte der Terminal-Bilder: [`a11-ci.txt`](logs/a11-ci.txt), [`a11-filter.txt`](logs/a11-filter.txt), [`a11-gateway.txt`](logs/a11-gateway.txt), [`a11-pl-am.txt`](logs/a11-pl-am.txt)

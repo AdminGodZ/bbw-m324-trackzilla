@@ -1,0 +1,29 @@
+# REPO_TOKEN = zufälliges Token, nur in dieser Shell (openssl rand -hex 12)
+$ docker run -d --name reposilite -p 8081:8080 -e REPOSILITE_OPTS="--token admin:$REPO_TOKEN" dzikoysk/reposilite:latest
+$ docker ps --filter name=reposilite --format "{{.Image}}  {{.Status}}  {{.Ports}}"
+dzikoysk/reposilite:latest  Up 5 seconds (healthy)  0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+
+# Zugangsdaten in einer eigenen settings-Datei, das Token kommt aus der Umgebungsvariable
+$ grep -A3 "<id>" reposilite-settings.xml.tmp
+      <id>reposilite</id>
+      <username>admin</username>
+      <password>${env.REPO_TOKEN}</password>
+    </server>
+
+$ export REPO=reposilite::http://localhost:8081/snapshots
+
+$ ./mvnw -B -ntp -s reposilite-settings.xml.tmp -pl trackzilla-common -am deploy -DskipTests -DaltDeploymentRepository=$REPO | grep -E "deploy \(|alternate|BUILD"
+[INFO] --- deploy:3.1.4:deploy (default-deploy) @ bugtracker ---
+[INFO] Using alternate deployment repository reposilite::http://localhost:8081/snapshots
+[INFO] --- deploy:3.1.4:deploy (default-deploy) @ trackzilla-common ---
+[INFO] Using alternate deployment repository reposilite::http://localhost:8081/snapshots
+[INFO] BUILD SUCCESS
+
+$ curl -s localhost:8081/api/maven/details/snapshots/ch/clip | jq -r ".files[].name"
+bugtracker
+trackzilla-common
+
+$ curl -s localhost:8081/api/maven/details/snapshots/ch/clip/trackzilla-common/1.2.0-SNAPSHOT | jq -r ".files[].name" | grep -v -E "md5|sha1" | sort
+maven-metadata.xml
+trackzilla-common-1.2.0-20261211.151944-1.jar
+trackzilla-common-1.2.0-20261211.151944-1.pom

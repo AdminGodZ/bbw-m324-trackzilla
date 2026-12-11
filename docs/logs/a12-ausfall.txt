@@ -1,5 +1,5 @@
 # Ticket-Service laut Eureka auf Port 62942. cb = Zustand aus localhost:62942/actuator/circuitbreakers
-$ kill <pid UserManagement3>      # sauberer Shutdown, meldet sich bei Eureka ab
+# UserManagement3 mit kill (SIGTERM) beendet: sauberer Shutdown, meldet sich bei Eureka ab
 # Schleife (gekürzt): 8× curl localhost:8080/api/v1/tickets/1 (Titel, HTTP-Status, Dauer), danach jeweils cb
 14:36:36 Aufruf 1: Fallback Ticket (HTTP 200 0.029364s) -> CLOSED buffered=2 failed=1 notPermitted=0 rate=-1.0%
 14:36:36 Aufruf 2: Fallback Ticket (HTTP 200 0.015690s) -> CLOSED buffered=3 failed=2 notPermitted=0 rate=-1.0%

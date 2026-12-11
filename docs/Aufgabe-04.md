@@ -2,6 +2,8 @@
 
 Branch: `feature/common-einbinden`
 
+![PR #4 auf GitHub: Library in die drei Services eingebunden, gemergt](img/a04-github-pr.png)
+
 ## Einbindung
 
 Die Version steht **nur im Parent**:
@@ -31,12 +33,14 @@ Die Services referenzieren die Library ohne Version:
 | Service | Nutzung von `trackzilla-common` |
 | --- | --- |
 | ApplicationCatalog3 | `ownerName`/`ownerRole` sind durch ein `@Transient PersonDto owner` ersetzt. Die Getter `getOwnerName()` (= `owner.fullName()`) und `getOwnerRole()` liefern die REST-Felder wie bisher. `owner` selbst ist mit `@JsonIgnore` versteckt. |
-| TicketManagement3 | Die eigene Klasse `User` ist gelöscht. `UserClient` liest Personen direkt als `PersonDto`. |
+| TicketManagement3 | Die eigene Klasse `User` ist gelöscht. `UserClient` liest Personen direkt als `PersonDto`. Nachtrag (PR #30): `GET /api/v1/{id}` liefert das Ticket als `TicketDto` (`Ticket.toDto()`), eine unbekannte ID `404` mit `ErrorResponse`. Vorher kam bei einer unbekannten ID `200` mit leerem Body. Test: `TicketDtoEndpointTest`, live geprüft in [Aufgabe 12](Aufgabe-12.md) (`logs/a12-actuator-freigabe.txt`). |
 | UserManagement3 | `Person.toDto()` und neuer Endpunkt `GET /api/v1/persons/{id}`, der `PersonDto` liefert. Eine unbekannte ID liefert `404` mit einer `ErrorResponse`. |
 
 ## Verhalten bleibt gleich (ApplicationCatalog3)
 
-Die Antwort von `GET /applications/1` und `GET /applications` wurde vor und nach dem Umbau gespeichert und mit `diff` verglichen: **byte-identisch**.
+Die Antworten von `GET /applications` und `GET /applications/1` habe ich vor und nach dem Umbau gespeichert und mit `diff` verglichen: **byte-identisch**. Beleg (Stand vor PR #4 und Merge von PR #4, nacheinander auf demselben Port, weil die HAL-Links den Port enthalten):
+
+![Vergleich vorher und nachher](img/a04-diff.png)
 
 ```json
 {
@@ -51,7 +55,7 @@ Die Antwort von `GET /applications/1` und `GET /applications` wurde vor und nach
 
 Beobachtung: `ownerName`/`ownerRole` sind schon in der Vorlage `null`, weil `@Transient`-Felder nicht in der Datenbank landen. Nach dem Laden aus H2 sind sie leer. Das Verhalten ist bewusst gleich geblieben. Der Test `ApplicationOwnerTest` sichert die Abbildung auf `PersonDto` und die Form der REST-Antwort ab.
 
-Neue Endpunkte in UserManagement3 (laufender Service):
+Neue Endpunkte in UserManagement3 (laufender Service), Tests: `PersonControllerTest`:
 
 ```text
 GET /api/v1/persons/1   -> {"id":1,"firstName":"Mary","lastName":"Richards","role":"SW-Engineer"}
@@ -81,11 +85,15 @@ Eureka und die drei Services gestartet (`java -jar …`). Alle drei sind registr
 
 Wichtige Zusatzbeobachtung: Auch `install` **nur** der Library reicht nicht. Die POM von `trackzilla-common` verweist auf den Parent `ch.clip:bugtracker`. Ein Konsument liest diesen Parent aus dem Repository, nicht über `relativePath`. Erst `-pl trackzilla-common -am install` installiert Parent und Library zusammen, dann klappt der Einzelbuild. Darum deployt auch die Pipeline in Aufgabe 09 mit `-am`.
 
-## Scopes anhand unserer Dependencies
+## Scopes anhand der TrackZilla-Dependencies
 
-| Scope | Beispiel bei uns | Bedeutung |
+| Scope | Beispiel in TrackZilla | Bedeutung |
 | --- | --- | --- |
 | `compile` (Standard) | `trackzilla-common`, `spring-boot-starter-data-jpa` | zum Kompilieren, Testen und zur Laufzeit nötig, wird transitiv weitergegeben und landet im Fat-JAR |
-| `provided` | `jakarta.validation-api` in trackzilla-common, `lombok` in TicketManagement3 | nur zum Kompilieren, die Laufzeitumgebung bringt es mit (Validator im Service) bzw. es wird gar nicht gebraucht (Lombok erzeugt Code zur Compile-Zeit). Nicht transitiv, nicht im JAR. |
-| `runtime` | `h2`, `spring-boot-devtools` | nicht zum Kompilieren (Code nutzt nur JDBC/JPA-Schnittstellen), aber zur Laufzeit im Classpath bzw. Fat-JAR |
+| `provided` | `jakarta.validation-api` in trackzilla-common, `lombok` in TicketManagement3 | nur zum Kompilieren und Testen, wird nicht transitiv weitergegeben und landet nie im Library-JAR. Die Annotationen der Validation-API braucht nur, wer validiert (die Services tun es nicht), Lombok erzeugt Code zur Compile-Zeit. **Achtung:** `repackage` von Spring Boot packt `provided` trotzdem ins Fat-JAR. Darum schliesst TicketManagement3 Lombok im `spring-boot-maven-plugin` aus (`<excludes>`), nachgeprüft mit `unzip -l`: kein `lombok-*.jar` mehr in `BOOT-INF/lib`. |
+| `runtime` | `h2`, `spring-boot-devtools` | nicht zum Kompilieren (Code nutzt nur JDBC/JPA-Schnittstellen), aber zur Laufzeit im Classpath. `h2` liegt im Fat-JAR, `spring-boot-devtools` nicht: `repackage` lässt Devtools standardmässig weg, sie sind nur für die Entwicklung gedacht. |
 | `test` | `spring-boot-starter-test`, `hibernate-validator` in trackzilla-common | nur für `src/test`, nie im Artefakt |
+
+---
+
+Transkripte der Terminal-Bilder: [`a04-diff.txt`](logs/a04-diff.txt), [`a04-ohne-reactor.txt`](logs/a04-ohne-reactor.txt), [`a04-reihenfolge.txt`](logs/a04-reihenfolge.txt)
