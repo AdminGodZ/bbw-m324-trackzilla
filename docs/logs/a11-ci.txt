@@ -1,0 +1,18 @@
+# CI-Lauf 48792156947 (PR #18), Job "build (Java 17)"
+$ gh api repos/AdminGodZ/bbw-m324-trackzilla/actions/jobs/<job-id>/logs | grep -E "GatewayRoutesTest|Reactor Summary|SUCCESS \[|BUILD SUCCESS"
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.GatewayRoutesTest
+[INFO] Reactor Summary for trackzilla 1.1.0-SNAPSHOT:
+[INFO] trackzilla ......................................... SUCCESS [  3.958 s]
+[INFO] trackzilla-common .................................. SUCCESS [  8.110 s]
+[INFO] eureka-server ...................................... SUCCESS [ 10.548 s]
+[INFO] UserManagement3 .................................... SUCCESS [ 10.279 s]
+[INFO] TicketManagement3 .................................. SUCCESS [ 11.676 s]
+[INFO] ApplicationCatalog3 ................................ SUCCESS [  8.177 s]
+[INFO] api-gateway ........................................ SUCCESS [ 10.518 s]
+[INFO] BUILD SUCCESS
+$ gh run download 48792156947 -n service-jars && find . -name "*.jar" | sort | xargs ls -l | awk '{print $5, $9}'
+79023732 ./ApplicationCatalog3/target/ApplicationCatalog3-1.1.0-SNAPSHOT.jar
+88591249 ./TicketManagement3/target/TicketManagement3-1.1.0-SNAPSHOT.jar
+79026195 ./UserManagement3/target/UserManagement3-1.1.0-SNAPSHOT.jar
+48233144 ./api-gateway/target/api-gateway-1.1.0-SNAPSHOT.jar
+57805905 ./eureka-server/target/eureka-server-1.1.0-SNAPSHOT.jar

@@ -1,0 +1,18 @@
+$ gh api --paginate 'repos/AdminGodZ/bbw-m324-trackzilla/dependabot/alerts?per_page=100' | jq -s add > alerts.json
+
+$ jq 'map(.security_advisory + {state, pkg: .dependency.package.name, fix: (.security_vulnerability.first_patched_version.identifier // "-")})' alerts.json > adv.json
+
+$ jq -r 'group_by(.state)[] | "\(.[0].state): \(length) Meldungen, \(map(.ghsa_id) | unique | length) Advisories"' adv.json
+fixed: 150 Meldungen, 41 Advisories
+open: 17 Meldungen, 4 Advisories
+
+$ jq -r 'map(select(.state=="fixed")) | unique_by(.ghsa_id) | group_by(.severity)[] | "behoben \(.[0].severity): \(length)"' adv.json
+behoben critical: 8
+behoben high: 15
+behoben medium: 18
+
+$ jq -r 'map(select(.state=="open")) | unique_by(.ghsa_id)[] | [.severity, .pkg, .cve_id, "fix: " + .fix] | @tsv' adv.json | column -t -s $'\t'
+medium    org.springframework:spring-web      CVE-2026-59281  fix: -
+critical  org.springframework:spring-webflux  CVE-2026-47892  fix: -
+critical  org.springframework:spring-webmvc   CVE-2026-47890  fix: -
+critical  org.springframework:spring-webmvc   CVE-2026-47884  fix: -

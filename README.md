@@ -20,7 +20,7 @@ Ausgangslage: Vorlage [`bbwlc/m324-bugtracker-Vorlage`](https://github.com/bbwlc
 
 ## Bauen und starten
 
-Voraussetzung: Java 17 oder neuer. Maven kommt über den Wrapper (3.9.9).
+Voraussetzung: Java 17 oder neuer (getestet mit 17 und 21). Maven kommt über den Wrapper (3.10.3). Stack: Spring Boot 3.5.16, Spring Cloud 2025.0.3.
 
 ```bash
 ./mvnw clean verify                       # alle Module bauen und testen
@@ -31,12 +31,20 @@ java -jar UserManagement3/target/UserManagement3-*.jar
 java -jar TicketManagement3/target/TicketManagement3-*.jar
 java -jar ApplicationCatalog3/target/ApplicationCatalog3-*.jar
 java -jar api-gateway/target/api-gateway-*.jar                # http://localhost:8080/tickets
+
+# Container-Image des Ticket-Service: öffentlich auf ghcr.io (Release-Version oder latest) ...
+docker run -p 8080:8080 -e SERVER_PORT=8080 \
+  -e EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka/ \
+  ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0
+# ... oder lokal mit Buildpacks bauen (Docker nötig), Tag = Projektversion
+./mvnw -pl trackzilla-common -am install && ./mvnw -pl TicketManagement3 spring-boot:build-image
 ```
 
 ## CI/CD
 
-- **[`build.yml`](.github/workflows/build.yml):** Bei Push und Pull Request auf `main` laufen `./mvnw -B verify` mit Java 17 und 21, die Testresultate und die JARs der Services werden als Artefakte gespeichert. `main` ist geschützt, ein Merge braucht grüne Checks.
-- **[`release.yml`](.github/workflows/release.yml):** Bei einem Tag `v*` wird die Version aus dem Tag gesetzt, `trackzilla-common` nach GitHub Packages deployt, ein GitHub Release mit den Fat-JARs erstellt und das Image von TicketManagement3 nach ghcr.io gepusht.
+- **[`build.yml`](.github/workflows/build.yml):** Bei Push und Pull Request auf `main` laufen `./mvnw -B verify` mit Java 17 und 21, die Testresultate und die JARs der Services werden als Artefakte gespeichert. Der Maven-Cache fällt bei geänderten POMs auf den letzten Stand zurück (`restore-keys`). `main` ist geschützt, ein Merge braucht grüne Checks. Nach jedem Push auf `main` folgen der SNAPSHOT-Deploy von `trackzilla-common` und die Meldung des Abhängigkeitsbaums an den Dependency Graph.
+- **[Dependabot](.github/dependabot.yml):** wöchentliche Update-PRs für Maven und GitHub Actions sowie Sicherheitsmeldungen.
+- **[`release.yml`](.github/workflows/release.yml):** Bei einem Tag `v*` wird die Version aus dem Tag gesetzt, `trackzilla-common` nach GitHub Packages deployt, das Image von TicketManagement3 (Versions-Tag und `latest`) nach ghcr.io gepusht und ein GitHub Release mit den Fat-JARs erstellt.
 
 ## Dokumentation
 

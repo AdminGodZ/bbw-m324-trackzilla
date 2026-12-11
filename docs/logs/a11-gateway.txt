@@ -1,0 +1,16 @@
+$ curl -s -H "Accept: application/json" localhost:8761/eureka/apps | jq -r ".applications.application[].instance[] | \"\(.app)  \(.hostName):\(.port.\"\$\")  \(.status)\""
+API-GATEWAY  localhost:8080  UP
+APPLICATION-CATALOG-SERVICE  localhost:61967  UP
+TICKET-MANAGEMENT-SERVICE  localhost:61972  UP
+USER-MANAGEMENT-SERVICE  localhost:61968  UP
+$ curl -s localhost:8080/tickets | jq -r "._embedded.tickets[] | \"\(.title) (person \(.personId))\"" | head -3
+Add the ability to sort by release date (person 2)
+Updates are not saved correctly to task name (person 2)
+Provide a list of applications for users (person 1)
+$ curl -s localhost:8080/persons/2 | jq -c "{firstName, lastName, role}"
+{"firstName":"Toya","lastName":"Stewart","role":"UX-Engineer"}
+$ curl -s localhost:8080/applications | jq -r "._embedded.applications[].name"
+Bug Tracker
+Project Tracker
+$ curl -s localhost:8080/api/v1/tickets/1 | jq -c "{id, title, personId}"
+{"id":1,"title":"Add the ability to sort by release date","personId":2}

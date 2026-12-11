@@ -1,0 +1,33 @@
+$ gh run view 48798701968 --json jobs -q '.jobs[].steps[] | select(.name | test("deploy|ghcr|Release")) | "\(.conclusion)  \(.name)"'
+success  trackzilla-common (mit Parent) nach GitHub Packages deployen
+success  Container-Image TicketManagement3 bauen und nach ghcr.io pushen
+success  GitHub Release mit den Fat-JARs erstellen
+
+$ gh release view v1.1.0 --json assets -q '.assets[] | "\(.name)  \(.size / 1024 | floor) KB"'
+api-gateway-1.1.0.jar  46854 KB
+ApplicationCatalog3-1.1.0.jar  76102 KB
+eureka-server-1.1.0.jar  55174 KB
+TicketManagement3-1.1.0.jar  85461 KB
+trackzilla-common-1.1.0.jar  6 KB
+UserManagement3-1.1.0.jar  76105 KB
+
+$ export R=admingodz/trackzilla-ticketmanagement3
+
+$ T=$(curl -s "https://ghcr.io/token?scope=repository:$R:pull" | jq -r .token); curl -s -H "Authorization: Bearer $T" https://ghcr.io/v2/$R/tags/list
+{"name":"admingodz/trackzilla-ticketmanagement3","tags":["1.1.0","latest"]}
+
+$ docker run -d --rm --name tm3-release -p 8080:8080 -e SERVER_PORT=8080 -e EUREKA_CLIENT_ENABLED=false ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8.5) and no specific platform was requested
+003e8f1296df08d1b1ef81f7540ee26be737b9cf8d206f41a189ea0557b40e4b
+
+$ sleep 15; curl -s localhost:8080/actuator/health | jq -c '{status, db: .components.db.status, cb: .components.circuitBreakers.details[].details.state}'
+{"status":"UP","db":"UP","cb":"CLOSED"}
+
+$ docker logs tm3-release 2>&1 | grep -E 'Starting |Started ' | sed -E 's/^.{30}//' | cut -c 1-150
+ 1 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Starting TicketApplication v1.1.0 using Java 17.0.21.1
+ 1 --- [ticket-management-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+ 1 --- [ticket-management-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.59]
+ 1 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Started TicketApplication in 9.68 seconds (process run
+
+$ docker stop tm3-release
+tm3-release
