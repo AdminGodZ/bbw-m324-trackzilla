@@ -1,0 +1,12 @@
+$ ./mvnw -q clean verify && echo "exit=$?"
+exit=0
+$ ./mvnw -B clean verify | grep -A8 "Reactor Summary"
+[INFO] Reactor Summary for trackzilla 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] trackzilla ......................................... SUCCESS [  0.113 s]
+[INFO] eureka-server ...................................... SUCCESS [  2.259 s]
+[INFO] UserManagement3 .................................... SUCCESS [  2.516 s]
+[INFO] TicketManagement3 .................................. SUCCESS [  3.569 s]
+[INFO] ApplicationCatalog3 ................................ SUCCESS [  2.374 s]
+[INFO] api-gateway ........................................ SUCCESS [  1.850 s]
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+# Test: requireJavaVersion temporär auf [21,) gesetzt, Build läuft mit Java 17
+$ ./mvnw -B -N validate | grep -E "Rule|TrackZilla|BUILD"
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] BUILD FAILURE
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion failed with message:
+[ERROR] TrackZilla braucht mindestens Java 17.
+# Regel wieder auf [17,) zurückgesetzt
+$ ./mvnw -B -N validate | grep -E "Rule|BUILD"
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] BUILD SUCCESS

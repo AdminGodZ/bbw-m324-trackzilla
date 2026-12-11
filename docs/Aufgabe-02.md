@@ -1,0 +1,50 @@
+# Aufgabe 02 – Sauberes Multi-Modul-Projekt mit Parent-POM
+
+Branch: `feature/parent-pom` · Commit: `build: einheitlicher Parent, eureka-server als Modul`
+
+## Was geändert wurde
+
+| Unstimmigkeit (Aufgabe 01) | Lösung |
+| --- | --- |
+| eureka-server fehlt in `<modules>` | Steht jetzt im Parent. Der Reactor baut alle Module. |
+| Module erben nicht vom Parent | eureka-server, UserManagement3, TicketManagement3, ApplicationCatalog3 haben `ch.clip:bugtracker` als Parent und erben `groupId` und `version`. |
+| Parent 3.1.5, Module 3.3.3 | Parent erbt von `spring-boot-starter-parent:3.3.3`. Die Boot-Version steht nur noch dort. |
+| `spring-cloud.version` 4× einzeln | Einmal im Parent (`2023.0.3`) plus BOM-Import in `<dependencyManagement>`. |
+| H2-Version hart codiert (3×) | Property `h2.version=2.3.232` im Parent. Sie überschreibt die von Spring Boot verwaltete Version. |
+| Hart codierte Versionen (data-jpa, data-rest, eureka-client, spring-cloud-commons) | Entfernt. Versionen kommen aus Boot- bzw. Cloud-BOM. `spring-cloud-commons` ist nicht mehr direkt deklariert, es kommt transitiv über den Eureka-Client. |
+| Actuator doppelt im Parent | Parent-`<dependencies>` neu aufgebaut (siehe unten). |
+| `java.version` in jedem POM | Nur im Parent. |
+| groupId `ch.bbw`/`ch.clip` gemischt | Alle Module erben `ch.clip`. ApplicationCatalog3 heisst neu `ch.clip:ApplicationCatalog3`. Mit `bugtracker` hätte er mit dem Parent kollidiert. |
+| 6 Maven-Wrapper (3.9.5 / 3.9.7) | Ein Wrapper im Root, auf Maven 3.9.9 aktualisiert. Die Modul-Wrapper sind gelöscht. |
+| Tote Konfiguration | H2-Properties im eureka-server und die ungenutzten Testcontainers-Abhängigkeiten in ApplicationCatalog3 entfernt. |
+
+`api-gateway` bleibt in diesem Schritt unverändert (eigener Parent). Es wird in [Aufgabe 11](Aufgabe-11.md) sauber in den Parent eingebunden.
+
+## Entscheid: Was gehört in die `<dependencies>` des Parents?
+
+Alles in den Parent-`<dependencies>` bekommt **jedes** Kind-Modul, ob es will oder nicht. Deshalb gilt:
+
+- **Nicht im Parent:** Actuator und Eureka-Client. eureka-server ist selbst die Registry: Er bringt über `spring-cloud-starter-netflix-eureka-server` alles mit, was er braucht, und ist so konfiguriert, dass er sich nicht selbst registriert. Ein zusätzlicher Client-Starter wäre dort überflüssig. Vor allem darf die Library `trackzilla-common` (Aufgabe 03) keinen Eureka-Client und keinen Actuator erben, sonst schleppt jeder Konsument einen halben Microservice mit. Auch `spring-boot-starter-web`, JPA, H2 und Data REST gehören nicht hinein: Das Gateway (WebFlux) würde mit `spring-boot-starter-web` nicht mehr starten. Die Library soll keine Laufzeit-Abhängigkeiten erzwingen.
+- **Im Parent:** nur `spring-boot-starter-test` (Scope `test`). Wirklich jedes Modul hat Tests, und der Test-Scope wird nicht an Konsumenten weitergegeben.
+- **Versionen** gehören in `<dependencyManagement>` bzw. Properties. So steht jede Version an genau einer Stelle, und jedes Modul wählt selbst, welche Abhängigkeiten es braucht.
+- `spring-boot-maven-plugin` steht bewusst **nicht** in den Parent-`<plugins>`. Sonst würde auch die Library zu einem Fat-JAR umgepackt.
+
+## Reactor-Build
+
+`./mvnw -q clean verify` läuft ohne Ausgabe durch (Exit 0). Alle Module erscheinen im Reactor mit SUCCESS:
+
+![Reactor-Build](img/a02-reactor.png)
+
+## Teilbuild mit `-pl` und `-am`
+
+![Teilbuild](img/a02-pl-am.png)
+
+- `-pl TicketManagement3` (*projects*) baut nur das gewählte Modul.
+- `-am` (*also make*) baut zusätzlich alle Module, von denen das gewählte abhängt. Hier ist das nur der Parent `trackzilla`. Ab Aufgabe 04 kommt `trackzilla-common` dazu.
+- **Ohne `-am`** wird nur TicketManagement3 gebaut. Das klappt im Moment noch, weil der Parent über `relativePath` (Standard `../pom.xml`) direkt aus dem Dateisystem gelesen wird. Sobald das Modul von `trackzilla-common` abhängt, muss diese Library ohne `-am` bereits im lokalen Repository `~/.m2` liegen (siehe Aufgabe 04).
+
+## Erweiterung: maven-enforcer-plugin
+
+Im Parent konfiguriert: `requireJavaVersion [17,)` und `requireMavenVersion [3.9,)`. Die Plugin-Version kommt aus dem `pluginManagement` von Spring Boot. Test: Die Regel wurde kurz auf `[21,)` gesetzt, der Build mit Java 17 bricht wie erwartet ab:
+
+![Enforcer](img/a02-enforcer.png)
