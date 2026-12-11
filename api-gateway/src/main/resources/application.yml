@@ -22,6 +22,12 @@ spring:
               uri: lb://ticket-management-service
               predicates:
                 - Path=/api/v1/tickets/**
+              filters:
+                # Aufgabe 12 (Erweiterung): ist der Ticket-Service weg oder zu langsam, antwortet das Gateway selbst
+                - name: CircuitBreaker
+                  args:
+                    name: gateway-ticket-cb
+                    fallbackUri: forward:/fallback/tickets
             - id: user-service-route
               uri: lb://user-management-service
               predicates:
@@ -43,6 +49,21 @@ spring:
               filters:
                 - RewritePath=/api/tickets(?<segment>/?.*), /api/v1/tickets$\{segment}
 
+# Breaker im Gateway (Instanzname wie im Filter oben). Der Time Limiter liegt über dem des Ticket-Service (2 s).
+resilience4j:
+  circuitbreaker:
+    instances:
+      gateway-ticket-cb:
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  timelimiter:
+    instances:
+      gateway-ticket-cb:
+        timeoutDuration: 3s
+
 eureka:
   client:
     serviceUrl:
@@ -58,4 +79,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,gateway
+        include: health,info,gateway,circuitbreakers
