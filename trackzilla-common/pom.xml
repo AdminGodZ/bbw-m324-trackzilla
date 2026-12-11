@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>ch.clip</groupId>
+        <artifactId>bugtracker</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>trackzilla-common</artifactId>
+    <packaging>jar</packaging>
+    <name>trackzilla-common</name>
+    <description>Gemeinsame Datentypen (DTOs) für die TrackZilla-Services – Bibliotheks-JAR, kein Fat-JAR</description>
+
+    <dependencies>
+        <!-- Nur die API der Annotationen; die Implementierung bringt der Service mit -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Test: Validator-Implementierung, um die Annotationen zu prüfen -->
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-el</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Bewusst KEIN spring-boot-maven-plugin: sonst würde repackage ein Fat-JAR bauen,
+         dessen Klassen unter BOOT-INF/classes liegen und für andere Projekte unbrauchbar sind. -->
+</project>

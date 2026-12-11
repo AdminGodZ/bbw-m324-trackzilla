@@ -20,6 +20,7 @@
 
     <!-- Reihenfolge hier ist egal: Maven sortiert den Reactor nach Abhängigkeiten -->
     <modules>
+        <module>trackzilla-common</module>
         <module>eureka-server</module>
         <module>UserManagement3</module>
         <module>TicketManagement3</module>
