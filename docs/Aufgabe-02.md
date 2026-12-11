@@ -18,6 +18,8 @@ Branch: `feature/parent-pom` · Commit: `build: einheitlicher Parent, eureka-ser
 | 6 Maven-Wrapper (3.9.5 / 3.9.7) | Ein Wrapper im Root, auf Maven 3.9.9 aktualisiert. Die Modul-Wrapper sind gelöscht. |
 | Tote Konfiguration | H2-Properties im eureka-server und die ungenutzten Testcontainers-Abhängigkeiten in ApplicationCatalog3 entfernt. |
 
+> **Nachtrag (Aufgabe 10):** Der Nutzen des Parents zeigte sich später: Für `spring-boot:build-image` mit Docker 29 war Spring Boot 3.4 nötig. Das Upgrade auf `spring-boot-starter-parent:3.4.13` und Spring Cloud `2024.0.3` brauchte nur **zwei geänderte Zeilen im Parent**, für alle sechs Module (siehe [Aufgabe 10](Aufgabe-10.md)).
+
 `api-gateway` bleibt in diesem Schritt unverändert (eigener Parent). Es wird in [Aufgabe 11](Aufgabe-11.md) sauber in den Parent eingebunden.
 
 ## Entscheid: Was gehört in die `<dependencies>` des Parents?
