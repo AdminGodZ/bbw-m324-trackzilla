@@ -1,0 +1,14 @@
+$ java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Homebrew (build 17.0.21.1+0)
+OpenJDK 64-Bit Server VM Homebrew (build 17.0.21.1+0, mixed mode, sharing)
+$ ./mvnw -v | head -1
+Apache Maven 3.9.5 (57804ffe001d7215b5e7bcb531cf83df38f93546)
+$ ls -lh */target/*.jar
+74M      ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar
+83M      TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar
+75M      UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar
+50M      api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar
+54M      eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar
+$ unzip -l TicketManagement3/target/TicketManagement3-0.0.1-SNAPSHOT.jar | grep -c BOOT-INF/lib/
+159

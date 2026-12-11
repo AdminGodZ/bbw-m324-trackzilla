@@ -1,0 +1,87 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< ch.clip:eureka-server >------------------------
+[INFO] Building eureka-server 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ eureka-server ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ eureka-server ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ eureka-server ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ eureka-server ---
+[INFO] skip non existing resourceDirectory <projekt>/eureka-server/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ eureka-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ eureka-server ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ch.clip.eurekaserver.EurekaServerApplicationTests
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+08:58:31.900 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ch.clip.eurekaserver.EurekaServerApplicationTests]: EurekaServerApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:58:31.925 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ch.clip.eurekaserver.EurekaServerApplication for test class ch.clip.eurekaserver.EurekaServerApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.3)
+
+2026-12-11T08:58:32.038+01:00  INFO 98316 --- [           main] c.c.e.EurekaServerApplicationTests       : Starting EurekaServerApplicationTests using Java 17.0.21.1 with PID 98316 (started by timheld in <projekt>/eureka-server)
+2026-12-11T08:58:32.038+01:00  INFO 98316 --- [           main] c.c.e.EurekaServerApplicationTests       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T08:58:32.318+01:00  INFO 98316 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=42820cf5-323e-34ac-833c-dede01824476
+2026-12-11T08:58:32.346+01:00  WARN 98316 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-11T08:58:32.347+01:00  WARN 98316 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:32.638+01:00  WARN 98316 --- [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-11T08:58:32.693+01:00  INFO 98316 --- [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-11T08:58:32.698+01:00  INFO 98316 --- [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-11T08:58:32.698+01:00  INFO 98316 --- [           main] com.netflix.discovery.DiscoveryClient    : Client configured to neither register nor query for data.
+2026-12-11T08:58:32.699+01:00  INFO 98316 --- [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1796975912698 with initial instances count: 0
+2026-12-11T08:58:32.709+01:00  INFO 98316 --- [           main] c.n.eureka.DefaultEurekaServerContext    : Initializing ...
+2026-12-11T08:58:32.709+01:00  WARN 98316 --- [           main] c.n.eureka.cluster.PeerEurekaNodes       : The replica size seems to be empty. Check the route 53 DNS Registry
+2026-12-11T08:58:32.711+01:00  INFO 98316 --- [           main] c.n.e.registry.AbstractInstanceRegistry  : Finished initializing remote region registries. All known remote regions: []
+2026-12-11T08:58:32.711+01:00  INFO 98316 --- [           main] c.n.eureka.DefaultEurekaServerContext    : Initialized
+2026-12-11T08:58:32.746+01:00  INFO 98316 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T08:58:32.759+01:00  INFO 98316 --- [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application UNKNOWN with eureka with status UP
+2026-12-11T08:58:32.762+01:00  INFO 98316 --- [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : isAws returned false
+2026-12-11T08:58:32.763+01:00  INFO 98316 --- [      Thread-10] o.s.c.n.e.server.EurekaServerBootstrap   : Initialized server context
+2026-12-11T08:58:32.763+01:00  INFO 98316 --- [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Got 1 instances from neighboring DS node
+2026-12-11T08:58:32.763+01:00  INFO 98316 --- [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Renew threshold is: 1
+2026-12-11T08:58:32.763+01:00  INFO 98316 --- [      Thread-10] c.n.e.r.PeerAwareInstanceRegistryImpl    : Changing status to UP
+2026-12-11T08:58:32.763+01:00  INFO 98316 --- [      Thread-10] e.s.EurekaServerInitializerConfiguration : Started Eureka Server
+2026-12-11T08:58:32.770+01:00  INFO 98316 --- [           main] c.c.e.EurekaServerApplicationTests       : Started EurekaServerApplicationTests in 0.815 seconds (process running for 1.061)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.221 s -- in ch.clip.eurekaserver.EurekaServerApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ eureka-server ---
+[INFO] Building jar: <projekt>/eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ eureka-server ---
+[INFO] Replacing main artifact <projekt>/eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.092 s
+[INFO] Finished at: 2026-12-11T08:58:33+01:00
+[INFO] ------------------------------------------------------------------------

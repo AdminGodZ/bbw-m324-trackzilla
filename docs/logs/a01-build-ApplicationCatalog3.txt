@@ -1,0 +1,86 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< ch.bbw:bugtracker >--------------------------
+[INFO] Building ApplicationCatalog3 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ bugtracker ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bugtracker ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ bugtracker ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bugtracker ---
+[INFO] skip non existing resourceDirectory <projekt>/ApplicationCatalog3/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ bugtracker ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ bugtracker ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ch.bbw.bugtracker.ApplicationCatalog3ApplicationTests
+08:58:26.481 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ch.bbw.bugtracker.ApplicationCatalog3ApplicationTests]: ApplicationCatalog3ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+08:58:26.516 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ch.bbw.bugtracker.ApplicationCatalogApplication for test class ch.bbw.bugtracker.ApplicationCatalog3ApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.3)
+
+2026-12-11T08:58:26.634+01:00  INFO 97435 --- [application-catalog-service] [           main] .b.b.ApplicationCatalog3ApplicationTests : Starting ApplicationCatalog3ApplicationTests using Java 17.0.21.1 with PID 97435 (started by timheld in <projekt>/ApplicationCatalog3)
+2026-12-11T08:58:26.634+01:00  INFO 97435 --- [application-catalog-service] [           main] .b.b.ApplicationCatalog3ApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T08:58:26.886+01:00  INFO 97435 --- [application-catalog-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T08:58:26.928+01:00  INFO 97435 --- [application-catalog-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 1 JPA repository interface.
+2026-12-11T08:58:27.009+01:00  INFO 97435 --- [application-catalog-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b7308756-3151-3661-82ae-72cc7794190f
+2026-12-11T08:58:27.093+01:00  WARN 97435 --- [application-catalog-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-12-11T08:58:27.094+01:00  WARN 97435 --- [application-catalog-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-12-11T08:58:27.137+01:00  INFO 97435 --- [application-catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T08:58:27.186+01:00  INFO 97435 --- [application-catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:7e3f7e27-8e84-471b-9dfb-85866c215992 user=SA
+2026-12-11T08:58:27.187+01:00  INFO 97435 --- [application-catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T08:58:27.200+01:00  INFO 97435 --- [application-catalog-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T08:58:27.212+01:00  INFO 97435 --- [application-catalog-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-12-11T08:58:27.219+01:00  INFO 97435 --- [application-catalog-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T08:58:27.289+01:00  INFO 97435 --- [application-catalog-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T08:58:27.497+01:00  INFO 97435 --- [application-catalog-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T08:58:27.507+01:00  INFO 97435 --- [application-catalog-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T08:58:27.644+01:00  WARN 97435 --- [application-catalog-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-11T08:58:28.030+01:00  INFO 97435 --- [application-catalog-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-12-11T08:58:28.047+01:00  WARN 97435 --- [application-catalog-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-11T08:58:28.050+01:00  INFO 97435 --- [application-catalog-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-11T08:58:28.083+01:00  INFO 97435 --- [application-catalog-service] [           main] .b.b.ApplicationCatalog3ApplicationTests : Started ApplicationCatalog3ApplicationTests in 1.532 seconds (process running for 1.8)
+2026-12-11T08:58:28.119+01:00  INFO 97435 --- [application-catalog-service] [           main] c.b.b.ApplicationCatalogApplication      : Saved App - id: 1
+2026-12-11T08:58:28.119+01:00  INFO 97435 --- [application-catalog-service] [           main] c.b.b.ApplicationCatalogApplication      : Saved App - id: 2
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.904 s -- in ch.bbw.bugtracker.ApplicationCatalog3ApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ bugtracker ---
+[INFO] Building jar: <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ bugtracker ---
+[INFO] Replacing main artifact <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to <projekt>/ApplicationCatalog3/target/bugtracker-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.843 s
+[INFO] Finished at: 2026-12-11T08:58:28+01:00
+[INFO] ------------------------------------------------------------------------
