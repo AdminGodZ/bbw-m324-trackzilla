@@ -1,0 +1,39 @@
+$ ./mvnw -B -pl trackzilla-common clean install | grep -E "Tests run:|Installing|BUILD"
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Installing trackzilla-common/pom.xml -> ~/.m2/…/0.0.1-SNAPSHOT/trackzilla-common-0.0.1-SNAPSHOT.pom
+[INFO] Installing trackzilla-common/target/trackzilla-common-0.0.1-SNAPSHOT.jar -> ~/.m2/…/0.0.1-SNAPSHOT/trackzilla-common-0.0.1-SNAPSHOT.jar
+[INFO] BUILD SUCCESS
+$ ls ~/.m2/repository/ch/clip/trackzilla-common/0.0.1-SNAPSHOT/
+_remote.repositories
+maven-metadata-local.xml
+trackzilla-common-0.0.1-SNAPSHOT.jar
+trackzilla-common-0.0.1-SNAPSHOT.pom
+$ jar tf trackzilla-common/target/trackzilla-common-0.0.1-SNAPSHOT.jar
+META-INF/
+META-INF/MANIFEST.MF
+ch/
+ch/clip/
+ch/clip/trackzilla/
+ch/clip/trackzilla/common/
+META-INF/maven/
+META-INF/maven/ch.clip/
+META-INF/maven/ch.clip/trackzilla-common/
+ch/clip/trackzilla/common/TicketDto.class
+ch/clip/trackzilla/common/ErrorResponse.class
+ch/clip/trackzilla/common/PersonDto.class
+META-INF/maven/ch.clip/trackzilla-common/pom.xml
+META-INF/maven/ch.clip/trackzilla-common/pom.properties
+module-info.class
+$ ls -lh trackzilla-common/target/*.jar UserManagement3/target/*.jar | awk '{print $5, $9}'
+74M UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar
+6.2K trackzilla-common/target/trackzilla-common-0.0.1-SNAPSHOT.jar
+$ jar tf UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar | grep -E "^BOOT-INF/(classes|lib)/$|Person.class|^org/springframework/boot/loader/launch/JarLauncher"
+org/springframework/boot/loader/launch/JarLauncher.class
+BOOT-INF/classes/
+BOOT-INF/classes/ch/clip/usermanagement/Person.class
+BOOT-INF/lib/
+$ unzip -p UserManagement3/target/UserManagement3-0.0.1-SNAPSHOT.jar META-INF/MANIFEST.MF | grep -E "Main-Class|Start-Class"
+Main-Class: org.springframework.boot.loader.launch.JarLauncher
+Start-Class: ch.clip.usermanagement.UserApplication
+$ unzip -p trackzilla-common/target/trackzilla-common-0.0.1-SNAPSHOT.jar META-INF/MANIFEST.MF | grep -c Main-Class
+0
