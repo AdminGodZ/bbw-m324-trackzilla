@@ -47,7 +47,7 @@
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Release Train passend zu Spring Boot 3.5.x -->
-        <spring-cloud.version>2025.0.3</spring-cloud.version>
+        <spring-cloud.version>2026.0.0</spring-cloud.version>
         <!-- H2 zentral festgelegt (Boot 3.3 verwaltete noch 2.2.224, Boot 3.5 verwaltet dieselbe 2.3.232) -->
         <h2.version>2.3.232</h2.version>
     </properties>
