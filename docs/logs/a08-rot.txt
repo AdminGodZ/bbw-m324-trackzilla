@@ -1,0 +1,14 @@
+$ gh pr checks 10
+build (Java 17)	fail	20s
+build (Java 21)	fail	20s
+$ gh pr view 10 --json mergeStateStatus,mergeable
+{"mergeStateStatus":"BLOCKED","mergeable":"MERGEABLE"}
+$ gh pr merge 10 --merge
+X Pull request AdminGodZ/bbw-m324-trackzilla#10 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+$ gh run view 48783165223 --log-failed --job 149976580579 | grep -E "FAILURE|expected:|but was:"
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.047 s <<< FAILURE! -- in ch.clip.trackzilla.common.PersonDtoTest
+[ERROR] ch.clip.trackzilla.common.PersonDtoTest.fullNameVerbindetVorUndNachname -- Time elapsed: 0.016 s <<< FAILURE!
+expected: "Richards, Mary"
+ but was: "Mary Richards"
