@@ -1,0 +1,19 @@
+# nach dem Upgrade auf Spring Boot 3.4.13 (Auszug aus dem Log)
+$ ./mvnw -B -ntp -pl TicketManagement3 spring-boot:build-image -DskipTests
+[INFO] Building image 'ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0-SNAPSHOT'
+[INFO]  > Pulled builder image 'paketobuildpacks/builder-jammy-java-tiny@sha256:ea2827c9c22fc5737c624a8dbab43eede00da0f413d1de46f748d96f80b52529'
+[INFO]  > Pulled run image 'paketobuildpacks/run-jammy-tiny@sha256:347f9823ba960bc8a783b9a40ad45e6aa27ccfa4c3e18ddd16e029e08820931d'
+[INFO]     [creator] Using Java version 17 extracted from MANIFEST.MF
+[INFO]     [creator] BellSoft Liberica JRE 17.0.21: Contributing to layer
+[INFO]     [creator] Paketo Buildpack for Executable JAR 6.17.9
+[INFO]     [creator] Paketo Buildpack for Spring Boot 5.41.2
+[INFO]     [creator] This application uses Spring Boot 3.4.13. Open Source updates for 3.4.x ended on 2025-12-31.
+[INFO]     [creator] Adding label 'org.opencontainers.image.title'
+[INFO]     [creator] Adding label 'org.opencontainers.image.version'
+[INFO]     [creator] Adding label 'org.springframework.boot.version'
+[INFO]     [creator] Adding label 'org.opencontainers.image.source'
+[INFO] Successfully built image 'ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0-SNAPSHOT'
+[INFO] BUILD SUCCESS
+[INFO] Total time:  13.724 s
+$ docker inspect ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0-SNAPSHOT --format "{{.Config.User}} {{.Architecture}}"
+1002:1000 arm64
