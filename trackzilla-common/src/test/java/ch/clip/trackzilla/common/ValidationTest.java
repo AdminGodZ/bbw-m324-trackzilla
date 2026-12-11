@@ -52,4 +52,11 @@ class ValidationTest {
                 .extracting(v -> v.getPropertyPath().toString())
                 .containsExactly("lastName");
     }
+
+    @Test
+    void ungueltigeEmailIstUngueltig() {
+        assertThat(validator.validate(new PersonDto(1, "Mary", "Richards", "SW-Engineer", "keine-mail")))
+                .extracting(v -> v.getPropertyPath().toString())
+                .containsExactly("email");
+    }
 }

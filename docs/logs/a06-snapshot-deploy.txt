@@ -1,0 +1,8 @@
+# Deploy Nr. 1 derselben SNAPSHOT-Version
+$ ./mvnw -B -pl trackzilla-common -am deploy -DskipTests | grep -E "Uploaded to github: .*\.jar|BUILD"
+[INFO] Uploaded to github: …/ch/clip/trackzilla-common/1.1.0-SNAPSHOT/trackzilla-common-1.1.0-20261211.122432-1.jar
+[INFO] BUILD SUCCESS
+# Deploy Nr. 2 derselben SNAPSHOT-Version
+$ ./mvnw -B -pl trackzilla-common -am deploy -DskipTests | grep -E "Uploaded to github: .*\.jar|BUILD"
+[INFO] Uploaded to github: …/ch/clip/trackzilla-common/1.1.0-SNAPSHOT/trackzilla-common-1.1.0-20261211.122454-2.jar
+[INFO] BUILD SUCCESS

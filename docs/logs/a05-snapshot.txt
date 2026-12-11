@@ -1,0 +1,5 @@
+$ ./mvnw versions:set -DnewVersion=1.1.0-SNAPSHOT -DgenerateBackupPoms=false
+[INFO] Processing change of ch.clip:bugtracker:1.0.0 -> 1.1.0-SNAPSHOT
+[INFO] BUILD SUCCESS
+$ git diff --stat -- "*pom.xml"
+ 7 files changed, 7 insertions(+), 7 deletions(-)
