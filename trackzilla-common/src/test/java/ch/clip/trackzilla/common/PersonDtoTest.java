@@ -10,7 +10,7 @@ class PersonDtoTest {
     void fullNameVerbindetVorUndNachname() {
         PersonDto person = new PersonDto(1, "Mary", "Richards", "SW-Engineer");
 
-        assertThat(person.fullName()).isEqualTo("Mary Richards");
+        assertThat(person.fullName()).isEqualTo("Richards, Mary"); // absichtlich falsch (Demo Aufgabe 08)
     }
 
     @Test
