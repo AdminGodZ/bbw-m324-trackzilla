@@ -30,16 +30,28 @@ jobs:
       - name: Code des Tags auschecken
         uses: actions/checkout@v7
 
-      - name: Java 17 (Temurin) mit Maven-Cache und Server "github"
+      - name: Java 17 (Temurin) mit Server "github"
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
           # erzeugt <server><id>github</id> in ~/.m2/settings.xml auf dem Runner
           server-id: github
           server-username-env-var: GITHUB_ACTOR
           server-password-env-var: GITHUB_TOKEN
+
+      # Maven-Cache mit Rückfall (restore-keys): Ändert sich eine pom.xml, lädt "setup-java cache: maven" gar nichts,
+      # Maven lädt dann alles neu und Maven Central antwortet mit 429 Too Many Requests. Hier dient der letzte Cache als Basis.
+      - name: Maven-Cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+            !~/.m2/repository/ch/clip
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ runner.os }}-
 
       - name: Maven Wrapper vorbereiten (Timeout und Wiederholung)
         run: .github/scripts/mvnw-warmup.sh

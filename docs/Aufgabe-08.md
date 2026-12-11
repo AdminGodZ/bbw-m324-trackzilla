@@ -56,6 +56,8 @@ Der Cache (`~/.m2/repository`, ca. 112 MB) wird über einen Hash aller `pom.xml`
 
 Zwei Läufe auf `main` (#2 und #5) scheiterten **nicht am Code**, sondern beim Download von `apache-maven-3.9.9-bin.zip` durch den Wrapper. Einmal kam sofort `wget: Failed to fetch`, einmal hing `wget` rund 13 Minuten. Lösung in PR #12: Das Skript [`mvnw-warmup.sh`](../.github/scripts/mvnw-warmup.sh) startet `./mvnw -v` mit 120 s Timeout und bis zu 3 Versuchen, bevor der eigentliche Build läuft. Die Maven-Distribution selbst cacht `setup-java@v6` bereits mit (`setup-java-…-maven-wrapper-…`), darum braucht es keinen eigenen Cache-Schritt.
 
+> **Nachtrag (nach Aufgabe 12, PR #24):** Mehrmals scheiterte ein Lauf direkt nach einer Änderung an einer `pom.xml` mit **429 Too Many Requests** von Maven Central. `setup-java` mit `cache: maven` stellt bei einem neuen Hash gar nichts wieder her, also lädt Maven den ganzen Baum neu. Seither cacht `actions/cache@v6` `~/.m2/repository` und `~/.m2/wrapper` mit `restore-keys: maven-<os>-`: Bei einem neuen Hash dient der letzte Cache als Basis, und Maven lädt nur die geänderten Abhängigkeiten. Eigene Artefakte (`ch/clip`) sind ausgenommen. Der Schalter `use-cache` für den Vergleich oben funktioniert weiterhin.
+
 ## Warum `-B` und `verify`?
 
 - **`-B` (batch mode):** Maven läuft nicht interaktiv. Es stellt nie eine Rückfrage, die in der Pipeline ewig hängen würde, und gibt keine Farb- und Fortschrittscodes aus, die das Log unlesbar machen. Zusammen mit `-ntp` (*no transfer progress*) bleibt das Log kurz.
