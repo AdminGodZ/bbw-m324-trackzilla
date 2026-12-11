@@ -1,0 +1,28 @@
+$ ./mvnw versions:set -DnewVersion=1.0.0 -DgenerateBackupPoms=false
+[INFO] Processing change of ch.clip:bugtracker:0.0.1-SNAPSHOT -> 1.0.0
+[INFO] Processing ch.clip:bugtracker
+[INFO] Processing ch.clip:ApplicationCatalog3
+[INFO] Processing ch.clip:TicketManagement3
+[INFO] Processing ch.clip:UserManagement3
+[INFO] Processing ch.clip:api-gateway
+[INFO] Processing ch.clip:eureka-server
+[INFO] Processing ch.clip:trackzilla-common
+[INFO] BUILD SUCCESS
+$ git diff --stat
+ ApplicationCatalog3/pom.xml | 2 +-
+ TicketManagement3/pom.xml   | 2 +-
+ UserManagement3/pom.xml     | 2 +-
+ api-gateway/pom.xml         | 2 +-
+ eureka-server/pom.xml       | 2 +-
+ pom.xml                     | 2 +-
+ trackzilla-common/pom.xml   | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+$ git diff pom.xml trackzilla-common/pom.xml
+diff --git a/pom.xml b/pom.xml
+@@ -13,7 +13,7 @@
+-    <version>0.0.1-SNAPSHOT</version>
++    <version>1.0.0</version>
+diff --git a/trackzilla-common/pom.xml b/trackzilla-common/pom.xml
+@@ -5,7 +5,7 @@
+-        <version>0.0.1-SNAPSHOT</version>
++        <version>1.0.0</version>
