@@ -1,0 +1,19 @@
+$ ./mvnw -B clean install | grep -E "Tests run: .*Skipped: [0-9]+$|BUILD"
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+$ ls */target/*.jar
+ApplicationCatalog3/target/ApplicationCatalog3-1.0.0.jar
+TicketManagement3/target/TicketManagement3-1.0.0.jar
+UserManagement3/target/UserManagement3-1.0.0.jar
+api-gateway/target/api-gateway-1.0.0.jar
+eureka-server/target/eureka-server-1.0.0.jar
+trackzilla-common/target/trackzilla-common-1.0.0.jar
+$ ls ~/.m2/repository/ch/clip/trackzilla-common/
+0.0.1-SNAPSHOT
+1.0.0
+maven-metadata-local.xml
