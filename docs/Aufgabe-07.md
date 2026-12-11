@@ -2,10 +2,12 @@
 
 Separates Projekt: <https://github.com/AdminGodZ/bbw-m324-trackzilla-reporting> (eigenes Repository, kein Modul im Reactor)
 
+![Konsumenten-Repository bbw-m324-trackzilla-reporting auf GitHub, PR #1 (Update auf 1.0.1, Aufgabe 09)](img/a07-github-pr.png)
+
 ## Projekt `trackzilla-reporting`
 
 - einfaches Maven-JAR (`ch.clip:trackzilla-reporting`), Java 17, **ohne** TrackZilla-Parent
-- Abhängigkeit `ch.clip:trackzilla-common:1.0.0`, die Version steht im Property `trackzilla-common.version`
+- Abhängigkeit `ch.clip:trackzilla-common:1.0.0`, die Version steht im Property `trackzilla-common.version` (seit Aufgabe 09: `1.0.1`)
 - `PersonReport` formatiert `PersonDto`-Objekte, `ReportingApp.main` gibt einen kleinen Report aus, `PersonReportTest` gibt einen `PersonDto` aus und prüft `fullName()`
 
 ```xml
@@ -40,7 +42,11 @@ Im Log stehen die Zeilen `Downloading from github: …`. Maven lädt erst die PO
 
 ## Cache-Probleme und `-U`
 
-- Maven merkt sich, dass eine Version **nicht gefunden** wurde (Datei `*.lastUpdated` in `~/.m2`), und fragt bis zum Update-Intervall (Standard: täglich) nicht erneut nach. Ein Build schlägt dann mit `… was cached in the local repository, resolution will not be reattempted until the update interval of github has elapsed or updates are forced` fehl, obwohl die Version inzwischen veröffentlicht ist. Echtes Beispiel mit Version 1.0.1: [Aufgabe 09](Aufgabe-09.md#konsument-auf-101-aktualisieren).
+- Maven merkt sich, dass eine Version **nicht gefunden** wurde (Datei `*.lastUpdated` in `~/.m2`), und fragt bis zum Update-Intervall (Standard: täglich) nicht erneut nach. Ein Build schlägt dann mit `… was cached in the local repository and resolution is not reattempted until the update interval of github has elapsed or updates are forced` fehl, obwohl die Version inzwischen veröffentlicht ist. Echtes Beispiel mit Version 1.0.1: [Aufgabe 09](Aufgabe-09.md#konsument-auf-101-aktualisieren--u).
 - `-U` (`--update-snapshots`) erzwingt die erneute Prüfung der Remote-Repositories, auch für zwischengespeicherte Fehlschläge.
 - Notlösung: den betroffenen Ordner löschen (`rm -rf ~/.m2/repository/ch/clip/trackzilla-common`).
 - Ein 401 wird von Maven 3.9 nicht zwischengespeichert. Nach dem Korrigieren des Tokens klappt der nächste Build sofort.
+
+---
+
+Transkripte der Terminal-Bilder: [`a07-fehler.txt`](logs/a07-fehler.txt), [`a07-remote.txt`](logs/a07-remote.txt)

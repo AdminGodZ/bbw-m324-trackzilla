@@ -1,0 +1,26 @@
+# vor = Stand vor PR #4 (64dce1f), nach = Merge von PR #4 (e78f067), je als git worktree gebaut
+$ git -C vor log --oneline -1; git -C nach log --oneline -1
+64dce1f Merge PR #3: Aufgabe 03 trackzilla-common
+e78f067 Merge PR #4: Aufgabe 04 trackzilla-common einbinden
+
+$ java -jar vor/ApplicationCatalog3/target/ApplicationCatalog3-0.0.1-SNAPSHOT.jar --server.port=18081 --eureka.client.enabled=false &
+# warten, bis Port 18081 antwortet
+$ curl -s localhost:18081/applications > vor.json; curl -s localhost:18081/applications/1 > vor-1.json
+
+# Dienst wieder beendet (kill)
+
+$ java -jar nach/ApplicationCatalog3/target/ApplicationCatalog3-0.0.1-SNAPSHOT.jar --server.port=18081 --eureka.client.enabled=false &
+# warten, bis Port 18081 antwortet
+$ curl -s localhost:18081/applications > nach.json; curl -s localhost:18081/applications/1 > nach-1.json
+
+# Dienst wieder beendet (kill)
+
+$ wc -c vor.json nach.json vor-1.json nach-1.json
+    1110 vor.json
+    1110 nach.json
+     315 vor-1.json
+     315 nach-1.json
+    2850 total
+
+$ diff vor.json nach.json && diff vor-1.json nach-1.json && echo "byte-identisch"
+byte-identisch

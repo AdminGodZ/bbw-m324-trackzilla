@@ -6,6 +6,8 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.circuitbreaker.ReactiveCircuitBreaker;
 import org.springframework.cloud.client.circuitbreaker.ReactiveCircuitBreakerFactory;
+import ch.clip.trackzilla.common.TicketDto;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -97,7 +99,7 @@ public class TicketRestController {
         log.error("Ticket service is down: {}", throwable.getMessage());
         return Flux.just(new Ticket("Fallback ticket", "This is a fallback ticket", 1, 1));
     }
-    // Fallback-Methode - WICHTIG: Throwable statt Exception!
+    // Fallback-Methode: Parameter Throwable statt Exception, sonst findet Resilience4j sie nicht für alle Fehler
     public Mono<Ticket> getFallbackTicket(Integer id, Throwable ex) {
         log.warn("Fallback triggered for ticket id: {} due to: {}", id, ex.getMessage());
         Ticket fallbackTicket = new Ticket();
@@ -106,10 +108,16 @@ public class TicketRestController {
         fallbackTicket.setDescription("Service temporarily unavailable");
         return Mono.just(fallbackTicket);
     }
-    @RequestMapping("/{id}")
-    public Ticket getOneTicket(@PathVariable Integer id) {
-        log.info("Getting all ticket with id " + id);
-        return ticketRepository.findById(id).orElse(null);
+    /**
+     * Ticket direkt aus der eigenen Datenbank, im gemeinsamen Format {@link TicketDto}.
+     * Unbekannte ID: 404 mit {@link ch.clip.trackzilla.common.ErrorResponse} (siehe RestExceptionHandler).
+     */
+    @GetMapping("/{id}")
+    public TicketDto getOneTicket(@PathVariable Integer id) {
+        log.info("Getting ticket with id {}", id);
+        return ticketRepository.findById(id)
+                .map(Ticket::toDto)
+                .orElseThrow(() -> new TicketNotFoundException(id));
     }
 
 }

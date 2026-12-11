@@ -9,7 +9,7 @@ Der Befehl aus der Aufgabe scheiterte zuerst zweimal:
 ![Zwei Fehlversuche](img/a10-build-image-fehler.png)
 
 1. **`-pl TicketManagement3` ohne `-am`:** Maven baut nur dieses Modul und sucht `trackzilla-common:1.1.0-SNAPSHOT` im lokalen Repository. Dort lag es noch nicht. Lösung: zuerst `./mvnw -pl trackzilla-common -am install`, oder den Build mit `-am` starten.
-2. **Docker 29 lehnt Spring Boot 3.3.3 ab:** Das Plugin ruft die Docker-API fest in Version 1.24 auf (`/v1.24/images/create`), Docker 29 verlangt mindestens 1.40 (`400 Bad Request`). Erst ab Spring Boot 3.4.12 handelt das Plugin die API-Version aus. Der Runner in GitHub Actions hätte dasselbe Problem.
+2. **Docker 29 lehnt Spring Boot 3.3.3 ab:** Das Plugin ruft die Docker-API fest in Version 1.24 auf (`/v1.24/images/create`), Docker 29 verlangt mindestens 1.40 (`400 Bad Request`, Mindestversion laut `docker version` im Transkript [`logs/a10-build-image-fehler.txt`](logs/a10-build-image-fehler.txt)). Mit Spring Boot 3.4.13 lief derselbe Befehl durch, das neuere Plugin spricht eine aktuelle API-Version an.
 
 **Upgrade im Parent (PR #16):** Beim Bauen meldete der Paketo-Buildpack *«Open Source updates for 3.4.x ended on 2025-12-31»*. Darum ging das Upgrade direkt auf **Spring Boot 3.5.16** und Spring Cloud 2025.0.3. Dafür reichten zwei Zeilen im Parent. Zusätzlich hat das Gateway den Starter `spring-cloud-starter-gateway-server-webflux` bekommen, weil der alte Name deprecated ist. Auch für 3.5.x sind die Open-Source-Updates seit 2026-06-30 vorbei. Das betrachte ich unten bei den Sicherheitsrisiken.
 
@@ -66,17 +66,21 @@ Transkript: [`logs/a10-release.txt`](logs/a10-release.txt). Die Warnung zur Plat
 ## Reflexion
 
 **1) Welche Artefakt-Typen gibt es in TrackZilla?**
-Das **Library-JAR** `trackzilla-common` enthält nur unsere Klassen (6 KB) und wird über GitHub Packages verteilt. Die Abhängigkeiten stehen im POM und löst der Konsument selbst auf. Die **Fat-JARs** der fünf Anwendungen (48–89 MB) enthalten alle Abhängigkeiten unter `BOOT-INF/lib` und starten mit `java -jar`. Sie liegen als CI-Artefakt und im GitHub Release. Das **OCI-Image** bringt zusätzlich JRE und Betriebssystem-Schicht mit. Es läuft überall, wo es eine Container-Runtime gibt, und liegt in ghcr.io. Dazu kommt das **Parent-POM** `ch.clip:bugtracker` als reines POM-Artefakt, ohne das die Library nicht auflösbar ist.
+Das **Library-JAR** `trackzilla-common` (6 KB) enthält nur die eigenen Klassen und liegt mit dem **Parent-POM** `ch.clip:bugtracker` in GitHub Packages, denn ohne Parent ist die Library nicht auflösbar. Ihre Abhängigkeiten stehen nur im POM und löst der Konsument selbst auf. Die **Fat-JARs** der fünf Anwendungen (48–88 MB) bringen alle Abhängigkeiten in `BOOT-INF/lib` mit, starten mit `java -jar` und liegen als CI-Artefakt und im GitHub Release. Das **OCI-Image** packt zusätzlich JRE und Betriebssystem-Schicht dazu, läuft auf jeder Container-Runtime und liegt in ghcr.io.
 
 **2) Breaking Change in trackzilla-common, ein Service nutzt noch die alte Version?**
-Solange der Service die alte Version fest referenziert, passiert zunächst nichts: Er baut und läuft mit der alten Library weiter, denn Releases in GitHub Packages sind unveränderlich. Problematisch wird es zur Laufzeit zwischen Services: Ändert sich das JSON eines DTO (z. B. ein umbenanntes Feld), verstehen sich ein alter und ein neuer Service nicht mehr. Der Fehler zeigt sich erst beim Aufruf, nicht beim Kompilieren. Darum gilt SemVer: Ein Breaking Change braucht eine neue Major-Version, Felder werden zuerst nur ergänzt (wie `email` in 1.1.0, mit Kompatibilitäts-Konstruktor) und erst später entfernt. Im Reactor dagegen bauen alle Services immer mit `${project.version}`. Dort bricht ein Breaking Change sofort beim Kompilieren, was gewollt ist.
+Solange der Service die alte Version fest referenziert, baut und läuft er unverändert weiter, denn Releases in GitHub Packages sind unveränderlich. Gefährlich wird es zur Laufzeit: Ändert sich das JSON eines DTO (z. B. ein umbenanntes Feld), verstehen sich alter und neuer Service nicht mehr, und der Fehler zeigt sich erst beim Aufruf. Darum braucht ein Breaking Change nach SemVer eine neue Major-Version, und Felder werden zuerst nur ergänzt (wie `email` in 1.1.0) und erst später entfernt. Im Reactor bauen dagegen alle Services mit `${project.version}`, dort bricht ein Breaking Change gewollt schon beim Kompilieren.
 
 **3) Was gehört in den Parent, was ins Modul?**
-In den Parent gehört alles, was für alle gleich sein muss: Spring-Boot-Parent und damit die Boot-Version, `java.version`, Encoding, BOM-Import von Spring Cloud, `dependencyManagement` (Versionen ohne Abhängigkeiten, auch die von `trackzilla-common` und die Sicherheits-Patches), `distributionManagement`, Enforcer-Regeln und Plugin-Konfiguration. Ins Modul gehört nur, was dieses Modul braucht: seine Abhängigkeiten ohne Versionsnummer, modulspezifische Plugins (z. B. die Image-Konfiguration in TicketManagement3) und `maven.deploy.skip` bei Anwendungen. Der Nutzen zeigte sich beim Upgrade: zwei Zeilen im Parent für sechs Module.
+In den Parent gehört alles, was für alle Module gleich sein muss: Boot-Version über `spring-boot-starter-parent`, `java.version`, BOM-Import von Spring Cloud, `dependencyManagement` (auch für `trackzilla-common` und die Sicherheits-Patches), `distributionManagement`, Enforcer und Plugin-Konfiguration. Ins Modul gehört nur, was dieses Modul braucht: seine Abhängigkeiten ohne Version, modulspezifische Plugins wie die Image-Konfiguration in TicketManagement3 und `maven.deploy.skip` bei Anwendungen. Der Nutzen zeigte sich beim Upgrade auf Spring Boot 3.5: zwei Zeilen im Parent für sechs Module, dazu nur der neue Starter-Name im Gateway.
 
 **4) Sicherheitsrisiken bei Tokens und Dependencies?**
-*Tokens:* Ein Personal Access Token hat die Rechte des ganzen Kontos und läuft lange. Gelangt es in ein Repository, ein Log oder einen Screenshot, kann jemand Packages überschreiben oder Code pushen. Darum liegt mein PAT nur in `~/.m2/settings.xml` (Rechte 600), ist im Screenshot maskiert, hat nur den Scope `write:packages` (schliesst Lesen ein) und läuft am 09.02.2027 ab. In der CI gibt es keinen PAT: Das `GITHUB_TOKEN` gilt pro Lauf, nur für dieses Repository und nur mit den Rechten aus `permissions`. `build.yml` darf nur lesen, nur Release und Snapshot dürfen schreiben.
-*Dependencies:* Jede Abhängigkeit bringt transitiv weitere mit. Eine Lücke irgendwo im Baum ist unsere Lücke. Weitere Risiken sind manipulierte Pakete (Supply Chain), ungepinnte GitHub Actions und veraltete Versionen. Gegenmittel bei uns: Versionen zentral im Parent, Dependabot-Alerts und -Updates, Actions mit fester Major-Version und minimalen `permissions`. Der wichtigste Befund folgt unten: Das grösste Risiko ist eine Framework-Version **ohne Support**.
+Ein Personal Access Token trägt die Rechte des ganzen Kontos und läuft lange, darum liegt mein PAT nur in `~/.m2/settings.xml` (Rechte 600), hat nur den Scope `write:packages` und läuft am 09.02.2027 ab. In der CI gibt es keinen PAT: Das `GITHUB_TOKEN` gilt nur für einen Lauf und dieses Repository, und Schreibrechte bekommen nur die Jobs und Schritte, die veröffentlichen. Bei Dependencies ist jede Lücke im transitiven Baum auch eine Lücke von TrackZilla, dazu kommen manipulierte Pakete (Supply Chain) und veraltete Versionen. Gegenmittel sind zentrale Versionen im Parent, Dependabot und vor allem eine Framework-Version mit Support, denn ohne Support bleiben Lücken offen (siehe unten).
+
+Ergänzung zu Frage 4, Rechte in den Workflows:
+
+- `build.yml`: Standard `contents: read`. Nur auf `main` erhalten `snapshot-deploy` (`packages: write`) und `dependency-graph` (`contents: write`, für die Dependency-Submission-API) mehr.
+- `release.yml`: `contents: write` (Release) und `packages: write` (GitHub Packages und ghcr.io). Seit PR #30 steht das Token nur in den drei Veröffentlichungs-Schritten, Build und Tests sehen es nicht.
 
 ## Erweiterung: Dependabot
 
@@ -98,12 +102,12 @@ Transkript: [`logs/a10-dependabot.txt`](logs/a10-dependabot.txt)
 | --- | --- |
 | Betroffen? | Ja, `tomcat-embed-core` 10.1.55 (betroffen sind 10.1.0-M1 bis 10.1.55). Er steckt in UserManagement3, TicketManagement3, ApplicationCatalog3 und eureka-server. |
 | Worum geht es? | Beim **Logging der effektiven `web.xml`** fehlen spezielle Rollen und leere Autorisierungs-Constraints. Ein Administrator kann dadurch die Sicherheitskonfiguration falsch einschätzen. |
-| Ausnutzbar bei uns? | Praktisch nein. Spring Boot nutzt Tomcat embedded ohne `web.xml`, `logEffectiveWebXml` ist nicht aktiv, und wir haben keine Container-Security-Constraints. Der CVSS-Wert 9.1 beschreibt den schlimmsten Fall, nicht unser Setup. |
+| Ausnutzbar in TrackZilla? | Praktisch nein. Spring Boot nutzt Tomcat embedded ohne `web.xml`, `logEffectiveWebXml` ist nicht aktiv, und TrackZilla hat keine Container-Security-Constraints. Der CVSS-Wert 9.1 beschreibt den schlimmsten Fall, nicht dieses Setup. |
 | Massnahme | Trotzdem aktualisiert: `tomcat.version=10.1.59` im Parent behebt auch die übrigen Tomcat-Meldungen. Dafür reicht eine Property, ohne Codeänderung (PR #23). |
 
 **Nicht behebbar ohne Major-Upgrade:** Die 4 offenen Advisories betreffen Spring Framework 6.2.19 und haben **keine Open-Source-Version mit Fix** in der 6.2-Linie:
 
-| CVE | Komponente | Thema | Bei uns |
+| CVE | Komponente | Thema | In TrackZilla |
 | --- | --- | --- | --- |
 | CVE-2026-47890 (kritisch) | `spring-webmvc` | SSE-Stream-Korruption beim Rendern von View-Fragmenten | keine Server-Sent Events mit Fragmenten |
 | CVE-2026-47884 (kritisch) | `spring-webmvc` | Pfad-Begrenzung in `XsltView` | keine `XsltView` |
@@ -111,3 +115,7 @@ Transkript: [`logs/a10-dependabot.txt`](logs/a10-dependabot.txt)
 | CVE-2026-59281 (mittel) | `spring-web` | XSS über `EscapedErrors` | keine serverseitigen HTML-Views, nur JSON |
 
 Das Risiko ist also gering. Bleibende Lösung ist aber nur Spring Boot 4 (Spring Framework 7). Das ist der nächste technische Schritt für TrackZilla und ein eigenes Migrationsprojekt (Jackson 3, Spring Cloud 2025.1, neue Starter).
+
+---
+
+Transkripte der Terminal-Bilder: [`a10-build-image-fehler.txt`](logs/a10-build-image-fehler.txt), [`a10-build-image.txt`](logs/a10-build-image.txt), [`a10-dependabot.txt`](logs/a10-dependabot.txt), [`a10-docker-run.txt`](logs/a10-docker-run.txt), [`a10-release.txt`](logs/a10-release.txt)

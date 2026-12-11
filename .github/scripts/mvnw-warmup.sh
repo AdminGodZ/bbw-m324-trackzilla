@@ -2,7 +2,7 @@
 # Lädt die Maven-Distribution des Wrappers mit Timeout und Wiederholungen.
 # Hintergrund: Der Download von repo.maven.apache.org ist auf den Runnern gelegentlich
 # fehlgeschlagen oder hing ~13 Minuten (wget ohne Timeout). Danach ist ./mvnw lokal verfügbar.
-# Die Distribution selbst cacht actions/setup-java@v6 (cache: maven) bereits mit.
+# Die Distribution (~/.m2/wrapper) liegt danach im Maven-Cache der Workflows (actions/cache).
 set -u
 
 for attempt in 1 2 3; do

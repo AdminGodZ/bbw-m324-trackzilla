@@ -45,6 +45,9 @@
 
     <properties>
         <java.version>17</java.version>
+        <!-- Mindestversionen für den Enforcer, für einen Test per -D überschreibbar -->
+        <trackzilla.min.java>17</trackzilla.min.java>
+        <trackzilla.min.maven>3.9</trackzilla.min.maven>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- Release Train passend zu Spring Boot 3.5.x -->
         <spring-cloud.version>2025.0.3</spring-cloud.version>
@@ -98,7 +101,7 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- Nur was wirklich JEDES Modul braucht: Test-Framework (JUnit 5, AssertJ, Mockito) -->
+    <!-- Nur was wirklich jedes Modul braucht: Test-Framework (JUnit 5, AssertJ, Mockito) -->
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -122,12 +125,12 @@
                         <configuration>
                             <rules>
                                 <requireJavaVersion>
-                                    <version>[17,)</version>
-                                    <message>TrackZilla braucht mindestens Java 17.</message>
+                                    <version>[${trackzilla.min.java},)</version>
+                                    <message>TrackZilla braucht mindestens Java ${trackzilla.min.java}.</message>
                                 </requireJavaVersion>
                                 <requireMavenVersion>
-                                    <version>[3.9,)</version>
-                                    <message>TrackZilla braucht mindestens Maven 3.9 (./mvnw verwenden).</message>
+                                    <version>[${trackzilla.min.maven},)</version>
+                                    <message>TrackZilla braucht mindestens Maven ${trackzilla.min.maven} (./mvnw verwenden).</message>
                                 </requireMavenVersion>
                             </rules>
                         </configuration>

@@ -2,6 +2,8 @@
 
 Branch: `feature/trackzilla-common`
 
+![PR #3 auf GitHub: Library-Modul trackzilla-common, gemergt](img/a03-github-pr.png)
+
 ## Aufbau
 
 | | |
@@ -9,11 +11,11 @@ Branch: `feature/trackzilla-common`
 | Koordinaten | `ch.clip:trackzilla-common:0.0.1-SNAPSHOT`, packaging `jar` |
 | Paket | `ch.clip.trackzilla.common` |
 | Klassen | `PersonDto` (id, firstName, lastName, role, `fullName()`), `TicketDto` (id, title, description, applicationId, personId), `ErrorResponse` (timestamp, status, error, message, path, Fabrik `of(…)`) |
-| Abhängigkeiten | nur `jakarta.validation-api` mit Scope **provided** (Annotationen wie `@NotBlank`). Zur Laufzeit bringt der Service den Validator selbst mit. |
+| Abhängigkeiten | nur `jakarta.validation-api` mit Scope **provided** (Annotationen wie `@NotBlank`). Die Library braucht sie nur zum Kompilieren. Prüfen muss der Konsument mit einem eigenen Validator (z. B. `spring-boot-starter-validation`). Die TrackZilla-Services validieren die DTOs derzeit nicht. Fehlen die Annotationsklassen zur Laufzeit, ignoriert die JVM die Annotationen. |
 | Test-Abhängigkeiten | `spring-boot-starter-test` (vom Parent), `hibernate-validator` und `tomcat-embed-el` (nur `test`) |
 | Plugins | **kein** `spring-boot-maven-plugin`, also kein `repackage` |
 
-`PersonDto` ersetzt die nachgebauten Felder `ownerName`/`ownerRole` im ApplicationCatalog3 (siehe Aufgabe 04). `TicketDto` entspricht der Entity `Ticket` aus TicketManagement3. `ErrorResponse` ist neu und vereinheitlicht die Fehlerantworten.
+`PersonDto` ersetzt die nachgebauten Felder `ownerName`/`ownerRole` im ApplicationCatalog3 (siehe Aufgabe 04). `TicketDto` entspricht der Entity `Ticket` aus TicketManagement3, `GET /api/v1/{id}` im Ticket-Service liefert es (`Ticket.toDto()`). `ErrorResponse` ist neu und vereinheitlicht die Fehlerantworten: UserManagement3 und TicketManagement3 antworten bei einer unbekannten ID mit `404` und diesem Format (siehe Aufgabe 04).
 
 ## Tests (JUnit 5)
 
@@ -45,7 +47,7 @@ Im lokalen Repository `~/.m2/repository/ch/clip/trackzilla-common/0.0.1-SNAPSHOT
 | Abhängigkeiten | keine im JAR (stehen nur in der POM) | 129 JARs in `BOOT-INF/lib/` |
 | `Main-Class` | keine | `org.springframework.boot.loader.launch.JarLauncher` |
 
-Das Library-JAR enthält nur die eigenen Klassen im Wurzelverzeichnis. Darum kann ein anderes Projekt es auf den Klassenpfad legen und die Klassen direkt importieren. Seine Abhängigkeiten löst Maven über die POM auf. Das Fat-JAR von Spring Boot packt dagegen mit `repackage` die eigenen Klassen nach `BOOT-INF/classes` und alle Abhängigkeiten nach `BOOT-INF/lib`, gestartet wird es über den `JarLauncher`. Es ist ein lauffähiges Programm (`java -jar`), aber keine Bibliothek: Ein Konsument fände die Klassen unter `BOOT-INF/classes` nicht.
+Das Library-JAR enthält nur die eigenen Klassen im Wurzelverzeichnis, darum kann ein anderes Projekt sie direkt importieren, und Maven löst ihre Abhängigkeiten über die POM auf. Das Fat-JAR packt mit `repackage` die eigenen Klassen nach `BOOT-INF/classes` und alle Abhängigkeiten nach `BOOT-INF/lib` und startet über den `JarLauncher`. Es ist darum ein lauffähiges Programm (`java -jar`), aber keine Bibliothek, denn ein Konsument fände die Klassen unter `BOOT-INF/classes` nicht.
 
 ## Erweiterung: Records und JPMS
 
@@ -57,3 +59,7 @@ Das Library-JAR enthält nur die eigenen Klassen im Wurzelverzeichnis. Darum kan
   - Spring und Hibernate arbeiten mit Reflection. Bei Entities oder Komponenten in einem Modul braucht es `opens …`, sonst gibt es eine `InaccessibleObjectException`.
   - *Split packages* (dasselbe Paket in zwei JARs) sind auf dem module path verboten.
   - Für eine reine DTO-Library mit öffentlichen Records ist JPMS unproblematisch. Für die Services selbst bringt es keinen Vorteil.
+
+---
+
+Transkripte der Terminal-Bilder: [`a03-artefakt.txt`](logs/a03-artefakt.txt)

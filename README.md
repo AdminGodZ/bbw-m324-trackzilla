@@ -5,6 +5,7 @@
 
 Bugtracker **TrackZilla** (aus Modul 321) als sauberes Multi-Modul-Maven-Projekt. Modul 324 (DevOps), Lernaufgabe 14.3.
 Ausgangslage: Vorlage [`bbwlc/m324-bugtracker-Vorlage`](https://github.com/bbwlc/m324-bugtracker-Vorlage), deren Historie übernommen ist.
+Bearbeitung: Einzelarbeit.
 
 ## Module
 
@@ -45,6 +46,21 @@ docker run -p 8080:8080 -e SERVER_PORT=8080 \
 - **[`build.yml`](.github/workflows/build.yml):** Bei Push und Pull Request auf `main` laufen `./mvnw -B verify` mit Java 17 und 21, die Testresultate und die JARs der Services werden als Artefakte gespeichert. Der Maven-Cache fällt bei geänderten POMs auf den letzten Stand zurück (`restore-keys`). `main` ist geschützt, ein Merge braucht grüne Checks. Nach jedem Push auf `main` folgen der SNAPSHOT-Deploy von `trackzilla-common` und die Meldung des Abhängigkeitsbaums an den Dependency Graph.
 - **[Dependabot](.github/dependabot.yml):** wöchentliche Update-PRs für Maven und GitHub Actions sowie Sicherheitsmeldungen.
 - **[`release.yml`](.github/workflows/release.yml):** Bei einem Tag `v*` wird die Version aus dem Tag gesetzt, `trackzilla-common` nach GitHub Packages deployt, das Image von TicketManagement3 (Versions-Tag und `latest`) nach ghcr.io gepusht und ein GitHub Release mit den Fat-JARs erstellt.
+
+## Abweichungen vom Auftrag
+
+| Auftrag | Umsetzung | Grund, Details |
+| --- | --- | --- |
+| Partnerarbeit | Einzelarbeit | – |
+| Repository `trackzilla` | `bbw-m324-trackzilla` | Namenskonvention meiner BBW-Repositories, [Aufgabe 06](docs/Aufgabe-06.md) |
+| Spring Boot 3.3.3, Spring Cloud 2023.0.x | Spring Boot 3.5.16, Spring Cloud 2025.0.3 (seit PR #16) | `build-image` scheiterte an Docker 29 (API 1.24), und 3.3/3.4 erhalten keine Open-Source-Updates mehr, [Aufgabe 10](docs/Aufgabe-10.md). Folge: neuer Gateway-Starter und Präfix `spring.cloud.gateway.server.webflux`, [Aufgabe 11](docs/Aufgabe-11.md) |
+| `setup-java` mit `cache: maven` | bis PR #27 genau so, seither `actions/cache` mit `restore-keys` | 429 von Maven Central nach POM-Änderungen, [Aufgabe 08](docs/Aufgabe-08.md) |
+| `@CircuitBreaker` mit Time Limiter 2 s | zusätzlich `@TimeLimiter` | `timeoutDuration` wirkt nur mit dieser Annotation, [Aufgabe 12](docs/Aufgabe-12.md) |
+
+## Belege in der Doku
+
+- GitHub-Bilder (Pull Requests, Workflow-Läufe, Packages, Release) sind Screenshots der öffentlichen Seiten.
+- Terminal-Bilder sind aus den Transkripten in [`docs/logs/`](docs/logs/) gerendert, jeweils mit den echten Befehlen und Ausgaben. Gekürzt sind nur der Prompt-Pfad (`~/M324/bbw-m324-trackzilla`), Pfade im Home-Verzeichnis (`<projekt>/`) und lange Logs. Zeilen mit `#` sind Kommentare und keine Befehle, Kürzungen sind als «(gekürzt)» oder «Auszug» markiert.
 
 ## Dokumentation
 

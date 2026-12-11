@@ -1,0 +1,16 @@
+# TicketManagement3 1.2.0-SNAPSHOT lokal gestartet: java -jar … --server.port=18090 --eureka.client.enabled=false
+$ curl -s localhost:18090/api/v1/1 | jq -c .
+{"id":1,"title":"Add the ability to sort by release date","description":"The users need this new feature","applicationId":1,"personId":2}
+
+$ curl -s -w "  HTTP %{http_code}\n" localhost:18090/api/v1/99
+{"timestamp":"2026-12-11T15:24:20.822063Z","status":404,"error":"Not Found","message":"Ticket 99 nicht gefunden","path":"/api/v1/99"}  HTTP 404
+
+$ for e in health circuitbreakers env heapdump configprops; do echo "$e $(curl -s -o /dev/null -w %{http_code} localhost:18090/actuator/$e)"; done | column -t
+health           200
+circuitbreakers  200
+env              404
+heapdump         404
+configprops      404
+
+$ unzip -l TicketManagement3/target/TicketManagement3-1.2.0-SNAPSHOT.jar | grep -c "BOOT-INF/lib/lombok"
+0

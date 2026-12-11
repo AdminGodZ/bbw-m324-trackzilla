@@ -33,12 +33,12 @@ Ausgefüllte Folien (Antworten in Blau), direkt in den Vorlagen eingetragen:
 | `git tag v1.2.0` setzen und pushen | ✔ | | | |
 | `./mvnw -B verify` (Build und Tests) | ✔ | ✔ | | |
 | Version aus dem Tag ableiten | | ✔ | | |
-| trackzilla-common veröffentlichen | (✔) | ✔ | | |
+| trackzilla-common veröffentlichen | | ✔ | | |
 | `trackzilla-common-1.2.0.jar` liegt | | | ✔ | |
 | `lb://` löst den Service-Namen auf | | | | ✔ |
 | Circuit Breaker wertet Fehlerrate aus | | | | ✔ |
 
-(✔) = lokal nur manuell möglich, so wie bei `1.0.0` in Aufgabe 06. Releases laufen bei uns ausschliesslich über die Pipeline. Nach einem Download liegt das JAR beim Konsumenten zusätzlich als Kopie in `~/.m2/repository`. Die veröffentlichte Version liegt aber in GitHub Packages.
+Veröffentlicht wird im Release-Ablauf nur auf dem Runner (`deploy` in `release.yml`). Ein manueller Deploy von lokal ist zwar möglich (so entstand `1.0.0` in Aufgabe 06), gehört aber nicht zu diesem Ablauf. Nach einem Download liegt das JAR beim Konsumenten zusätzlich als Kopie in `~/.m2/repository`, die veröffentlichte Version liegt aber in GitHub Packages.
 
 ## Arbeitsblatt «Orte zuordnen»
 
@@ -46,7 +46,7 @@ Ausgefüllte Folien (Antworten in Blau), direkt in den Vorlagen eingetragen:
 
 | Folie | Nr. | Frage | Antwort | Begründung |
 | --- | --- | --- | --- | --- |
-| build.yml | 1 | Wer löst den Workflow aus? | GitHub | Das Push-Event auf `main` entsteht auf GitHub (ausgelöst durch einen `git push` von lokal). |
+| build.yml | 1 | Wer löst den Workflow aus? | GitHub | Den Workflow startet GitHub, sobald das Push- oder Pull-Request-Event im Repository eintrifft (`on: push`). Lokal entsteht nur der `git push`, der Auslöser des Workflows ist das Event auf GitHub. |
 | | 2 | Wo läuft der Job? | Runner | `runs-on: ubuntu-latest` |
 | | 3 | Wo werden Build und Tests ausgeführt? | Runner | `./mvnw -B verify` ist ein Schritt des Jobs. |
 | release.yml | 1 | Wo wird der Tag v1.2.0 angelegt? | Lokal | `git tag -a v1.2.0`, danach `git push origin v1.2.0` |

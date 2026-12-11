@@ -25,16 +25,16 @@ Tag auf GitHub:
 
 ![Tag v1.0.0 auf GitHub](img/a05-github-tag.png)
 
-## Neues Feld `email` in `PersonDto`: PATCH, MINOR oder MAJOR?
+## Neues Feld `email` in `PersonDto`: Patch, Minor oder Major?
 
-**Entscheid: MINOR (1.0.0 → 1.1.0).**
+**Entscheid: Minor (1.0.0 → 1.1.0).**
 
-- Es kommt eine **neue Funktion** dazu, die bestehende Nutzer nicht bricht. PATCH ist nur für Fehlerkorrekturen ohne neue API gedacht, das passt hier also nicht.
+- Es kommt eine **neue Funktion** dazu, die bestehende Nutzer nicht bricht. Patch ist nur für Fehlerkorrekturen ohne neue API gedacht, das passt hier also nicht.
 - **JSON:** Ein zusätzliches optionales Feld stört alte Konsumenten nicht. Spring/Jackson ignoriert unbekannte Felder (`FAIL_ON_UNKNOWN_PROPERTIES=false`), fehlt `email`, ist es `null`.
-- **Java-API:** Weil `PersonDto` ein Record ist, würde eine neue Komponente den kanonischen Konstruktor ändern. `new PersonDto(id, first, last, role)` würde dann nicht mehr kompilieren, und das wäre MAJOR. Darum behält `PersonDto` den **alten 4-Parameter-Konstruktor** (`@since 1.0.0`), der `email = null` setzt. Beleg: `UserManagement3` (`Person.toDto()`) und `ApplicationCatalog3` kompilieren ohne Änderung weiter.
+- **Java-API:** Weil `PersonDto` ein Record ist, würde eine neue Komponente den kanonischen Konstruktor ändern. `new PersonDto(id, first, last, role)` würde dann nicht mehr kompilieren, und das wäre Major. Darum behält `PersonDto` den **alten 4-Parameter-Konstruktor** (`@since 1.0.0`), der `email = null` setzt. Beleg: `UserManagement3` (`Person.toDto()`) und `ApplicationCatalog3` kompilieren ohne Änderung weiter.
 - Die neuen Tests (`konstruktorAusVersion100SetztKeineEmail`, `emailWirdUebernommen`, `ungueltigeEmailIstUngueltig`) sichern das ab.
 
-**Entferntes Feld:** Das wäre **MAJOR** (2.0.0). Code, der `role()` aufruft oder den Konstruktor mit `role` nutzt, kompiliert nicht mehr. JSON-Konsumenten, die das Feld erwarten, bekommen nichts mehr. Das ist eine inkompatible Änderung der öffentlichen API.
+**Entferntes Feld:** Das wäre **Major** (2.0.0). Code, der `role()` aufruft oder den Konstruktor mit `role` nutzt, kompiliert nicht mehr. JSON-Konsumenten, die das Feld erwarten, bekommen nichts mehr. Das ist eine inkompatible Änderung der öffentlichen API.
 
 ## Warum darf ein Release nie überschrieben werden, ein SNAPSHOT aber schon?
 
@@ -43,3 +43,7 @@ Eine Release-Version wie `1.0.0` ist ein **unveränderliches Versprechen**: Wer 
 ## Erweiterung: CI-friendly Versions (`${revision}`)
 
 Nicht umgesetzt, weil die Pipeline in Aufgabe 09 die Version bewusst mit `versions:set` aus dem Tag setzt. Mit `${revision}` stünde die Version nur einmal im Parent (`<revision>1.1.0-SNAPSHOT</revision>`), und alle Module nutzten `<version>${revision}</version>`. Das `flatten-maven-plugin` ersetzt den Platzhalter vor `install`/`deploy` in der veröffentlichten POM, sonst könnten Konsumenten die Version nicht auflösen. In der Pipeline genügt dann `./mvnw deploy -Drevision=1.0.${GITHUB_RUN_NUMBER}`, ohne POM-Änderung und ohne Commit.
+
+---
+
+Transkripte der Terminal-Bilder: [`a05-install.txt`](logs/a05-install.txt), [`a05-snapshot.txt`](logs/a05-snapshot.txt), [`a05-tag.txt`](logs/a05-tag.txt), [`a05-versions-set.txt`](logs/a05-versions-set.txt)
