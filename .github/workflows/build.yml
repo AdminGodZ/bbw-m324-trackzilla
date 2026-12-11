@@ -1,0 +1,84 @@
+# CI: Build und Test des Multi-Modul-Projekts bei jedem Push und Pull Request auf main.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # manuell starten, z. B. um die Laufzeit ohne Maven-Cache zu messen (Aufgabe 08)
+  workflow_dispatch:
+    inputs:
+      use-cache:
+        description: Maven-Abhängigkeiten aus dem Cache laden
+        type: boolean
+        default: true
+
+# minimal: der Build liest nur den Code
+permissions:
+  contents: read
+
+# ältere Läufe desselben Branches/PRs abbrechen, wenn neue Commits kommen
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21']
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: Java ${{ matrix.java }} (Temurin) mit Maven-Cache
+        if: github.event_name != 'workflow_dispatch' || inputs.use-cache
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+
+      - name: Java ${{ matrix.java }} (Temurin) ohne Cache
+        if: github.event_name == 'workflow_dispatch' && !inputs.use-cache
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Build und Tests (./mvnw -B verify)
+        run: ./mvnw -B -ntp verify
+
+      - name: Testresultate zusammenfassen
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Java ${{ matrix.java }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Testresultate speichern
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports-java-${{ matrix.java }}
+          path: '**/target/surefire-reports/'
+          if-no-files-found: warn
+          retention-days: 14
+
+      # Fat-JARs nur einmal speichern (Java 17 = Zielversion), sie sind gross
+      - name: JARs der Microservices speichern
+        if: matrix.java == '17'
+        uses: actions/upload-artifact@v7
+        with:
+          name: service-jars
+          path: |
+            UserManagement3/target/*.jar
+            TicketManagement3/target/*.jar
+            ApplicationCatalog3/target/*.jar
+            eureka-server/target/*.jar
+            api-gateway/target/*.jar
+          if-no-files-found: error
+          retention-days: 7
