@@ -118,6 +118,7 @@ jobs:
         run: .github/scripts/mvnw-warmup.sh
 
       - name: Nur SNAPSHOT-Versionen zulassen
+        timeout-minutes: 5
         run: |
           VERSION=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
           echo "Version auf main: $VERSION"
@@ -127,4 +128,5 @@ jobs:
           fi
 
       - name: trackzilla-common (mit Parent) als SNAPSHOT deployen
+        timeout-minutes: 10
         run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests

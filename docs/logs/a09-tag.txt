@@ -1,0 +1,5 @@
+$ git switch release/1.0.x && git pull
+$ git tag -a v1.0.1 -m "Release 1.0.1: Bugfix getTicket (personId)"
+$ git push origin v1.0.1
+To https://github.com/AdminGodZ/bbw-m324-trackzilla.git
+ * [new tag]         v1.0.1 -> v1.0.1

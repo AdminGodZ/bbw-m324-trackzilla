@@ -1,0 +1,11 @@
+# trackzilla-reporting auf 1.0.1 umgestellt, bevor v1.0.1 veröffentlicht ist
+$ ./mvnw -B clean package
+[INFO] BUILD FAILURE
+[ERROR] dependency: ch.clip:trackzilla-common:jar:1.0.1 (compile)
+[ERROR]   Could not find artifact ch.clip:trackzilla-common:jar:1.0.1 in github (https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla)
+# zweiter Versuch: Maven fragt GitHub Packages gar nicht mehr an
+$ ./mvnw -B clean package
+[INFO] BUILD FAILURE
+[ERROR] dependency: ch.clip:trackzilla-common:jar:1.0.1 (compile)
+[ERROR]   ch.clip:trackzilla-common:jar:1.0.1 was not found in https://maven.pkg.github.com/AdminGodZ/bbw-m324-trackzilla during a previous attempt.
+[ERROR]   This failure was cached in the local repository and resolution is not reattempted until the update interval of github has elapsed or updates are forced

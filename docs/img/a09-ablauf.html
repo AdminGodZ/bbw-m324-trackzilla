@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#8c959f; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); }
+  .wrap { width:1500px; padding:28px 32px 30px; }
+  h1 { font-size:22px; margin:0 0 4px; font-weight:650; }
+  .sub { color:var(--muted); font-size:14px; margin-bottom:26px; }
+  .row { display:flex; align-items:stretch; }
+  .box { width:232px; border-radius:12px; padding:14px 14px 12px; border:2px solid; background:#fff; }
+  .box h2 { font-size:17px; margin:0 0 2px; }
+  .box .role { font-size:12.5px; color:var(--muted); margin-bottom:10px; }
+  .box ul { margin:0; padding-left:17px; font-size:13px; line-height:1.45; }
+  .box code { font-family: ui-monospace, Menlo, monospace; font-size:12px; background:rgba(0,0,0,.05); padding:0 3px; border-radius:3px; }
+  .dev  { border-color:#6639ba; background:#fbf8ff; }
+  .gh   { border-color:#1f2328; background:#f6f8fa; }
+  .act  { border-color:#0969da; background:#f3f8ff; }
+  .pkg  { border-color:#1a7f37; background:#f2fbf4; }
+  .cons { border-color:#bc4c00; background:#fff8f2; }
+  .rel  { border-color:#8c959f; background:#f6f8fa; width:300px; }
+  .arrow { width:62px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .arrow .lbl { font-size:11.5px; color:var(--muted); text-align:center; margin-bottom:4px; line-height:1.25; }
+  .arrow svg { display:block; }
+  .num { display:inline-block; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font-size:12px; text-align:center; line-height:20px; margin-right:6px; font-weight:600; }
+  .below { display:flex; margin-top:6px; }
+  .down { margin-left:554px; width:300px; display:flex; flex-direction:column; align-items:center; }
+  .down .lbl { font-size:11.5px; color:var(--muted); }
+  .legend { margin-top:20px; font-size:12.5px; color:var(--muted); display:flex; gap:28px; }
+  .legend b { color:var(--ink); font-weight:600; }
+</style></head>
+<body><div class="wrap">
+  <h1>Ablauf eines Releases: Developer → GitHub → Actions → GitHub Packages → Konsument</h1>
+  <div class="sub">TrackZilla, Release 1.0.1 (Workflow <code>.github/workflows/release.yml</code>, Lauf 48787346954)</div>
+
+  <div class="row">
+    <div class="box dev"><h2><span class="num">1</span>Developer</h2><div class="role">lokal, Wartungszweig <code>release/1.0.x</code></div>
+      <ul><li>Bugfix per PR #14 mergen</li><li><code>git tag -a v1.0.1</code></li><li><code>git push origin v1.0.1</code></li></ul></div>
+    <div class="arrow"><div class="lbl">push<br>Tag</div><svg width="56" height="16"><line x1="2" y1="8" x2="46" y2="8" stroke="#57606a" stroke-width="2.5"/><polygon points="44,2 55,8 44,14" fill="#57606a"/></svg></div>
+    <div class="box gh"><h2><span class="num">2</span>GitHub</h2><div class="role">Repository bbw-m324-trackzilla</div>
+      <ul><li>Tag <code>v1.0.1</code> zeigt auf Commit <code>747f15b</code></li><li>Event <code>push</code> auf <code>refs/tags/v1.0.1</code> passt zu <code>tags: ['v*']</code></li></ul></div>
+    <div class="arrow"><div class="lbl">startet<br>Workflow</div><svg width="56" height="16"><line x1="2" y1="8" x2="46" y2="8" stroke="#57606a" stroke-width="2.5"/><polygon points="44,2 55,8 44,14" fill="#57606a"/></svg></div>
+    <div class="box act"><h2><span class="num">3</span>GitHub Actions</h2><div class="role">Job <code>release</code>, <code>GITHUB_TOKEN</code> mit <code>packages: write</code></div>
+      <ul><li>Version aus Tag: <code>1.0.1</code></li><li><code>versions:set -DnewVersion=1.0.1</code></li><li><code>./mvnw -B verify</code> (alle Tests)</li><li><code>deploy -pl trackzilla-common -am</code></li><li><code>gh release create</code></li></ul></div>
+    <div class="arrow"><div class="lbl">deploy<br>(Maven)</div><svg width="56" height="16"><line x1="2" y1="8" x2="46" y2="8" stroke="#57606a" stroke-width="2.5"/><polygon points="44,2 55,8 44,14" fill="#57606a"/></svg></div>
+    <div class="box pkg"><h2><span class="num">4</span>GitHub Packages</h2><div class="role">maven.pkg.github.com/AdminGodZ/…</div>
+      <ul><li><code>ch.clip:trackzilla-common:1.0.1</code> (JAR + POM)</li><li><code>ch.clip:bugtracker:1.0.1</code> (Parent-POM)</li><li>Release-Versionen sind unveränderlich (409)</li></ul></div>
+    <div class="arrow"><div class="lbl">download<br>(PAT)</div><svg width="56" height="16"><line x1="2" y1="8" x2="46" y2="8" stroke="#57606a" stroke-width="2.5"/><polygon points="44,2 55,8 44,14" fill="#57606a"/></svg></div>
+    <div class="box cons"><h2><span class="num">5</span>Konsument</h2><div class="role">bbw-m324-trackzilla-reporting</div>
+      <ul><li><code>trackzilla-common.version</code> = 1.0.1</li><li><code>settings.xml</code>: Server <code>github</code>, Token mit <code>read:packages</code></li><li><code>./mvnw -U clean package</code></li></ul></div>
+  </div>
+
+  <div class="below"><div class="down">
+    <svg width="16" height="34"><line x1="8" y1="0" x2="8" y2="24" stroke="#8c959f" stroke-width="2.5" stroke-dasharray="5 4"/><polygon points="2,22 8,33 14,22" fill="#8c959f"/></svg>
+    <div class="box rel" style="margin-top:4px"><h2>GitHub Releases (optional)</h2><div class="role">Release «TrackZilla 1.0.1» mit Release Notes</div>
+      <ul><li>Fat-JARs aller Services und das Library-JAR als Assets</li></ul></div>
+  </div></div>
+
+  <div class="legend"><span><b>Auslöser:</b> nur ein Tag <code>v*</code> erzeugt ein Release</span><span><b>Rechte:</b> CI schreibt mit <code>GITHUB_TOKEN</code>, der Konsument liest mit eigenem Token</span><span><b>Pushes auf main</b> deployen nur <code>-SNAPSHOT</code> (Job <code>snapshot-deploy</code>)</span></div>
+</div></body></html>
