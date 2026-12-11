@@ -1,0 +1,16 @@
+# TicketManagement3 gestoppt, Eureka kennt keine Instanz mehr (UP)
+$ curl -s -i localhost:8080/api/v1/tickets/1 | head -1
+HTTP/1.1 503 Service Unavailable
+$ curl -s localhost:8080/api/v1/tickets/1 | jq .
+{
+  "timestamp": "2026-12-11T13:38:06.959974Z",
+  "status": 503,
+  "error": "ticket-management-service ist nicht erreichbar",
+  "cause": "NotFoundException",
+  "source": "api-gateway fallback"
+}
+# Route /tickets/** hat keinen CircuitBreaker-Filter:
+$ curl -s localhost:8080/tickets/1 | jq -c "{status, error, path}"
+{"status":503,"error":"Service Unavailable","path":"/tickets/1"}
+$ curl -s localhost:8080/actuator/circuitbreakers | jq -c ".circuitBreakers[\"gateway-ticket-cb\"] | {state, bufferedCalls, failedCalls}"
+{"state":"CLOSED","bufferedCalls":10,"failedCalls":3}

@@ -1,0 +1,27 @@
+# TicketManagement3: Zustandswechsel und Grund für jeden Fallback (Log, Zeitstempel gekürzt)
+14:36:36 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:36 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:36 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:36 CircuitBreaker 'ticket-service-cb' changed state from CLOSED to OPEN
+14:36:36 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:36 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:36:36 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:36:36 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:36:36 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:36:46 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:36:50 CircuitBreaker 'ticket-service-cb' changed state from OPEN to HALF_OPEN
+14:36:50 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:54 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:36:58 CircuitBreaker 'ticket-service-cb' changed state from HALF_OPEN to OPEN
+14:36:58 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:37:02 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:37:06 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:37:10 CircuitBreaker 'ticket-service-cb' changed state from OPEN to HALF_OPEN
+14:37:10 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:37:14 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:37:18 CircuitBreaker 'ticket-service-cb' changed state from HALF_OPEN to OPEN
+14:37:18 Fallback triggered for ticket id: 1 due to: Connection refused: localhost/127.0.0.1:62290
+14:37:22 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:37:26 Fallback triggered for ticket id: 1 due to: CircuitBreaker 'ticket-service-cb' is OPEN and does not permit further calls
+14:37:30 CircuitBreaker 'ticket-service-cb' changed state from OPEN to HALF_OPEN
+14:37:39 CircuitBreaker 'ticket-service-cb' changed state from HALF_OPEN to CLOSED

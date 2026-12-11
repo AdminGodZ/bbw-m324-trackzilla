@@ -1,0 +1,29 @@
+# Ticket-Service laut Eureka auf Port 62942. cb = Zustand aus localhost:62942/actuator/circuitbreakers
+$ kill <pid UserManagement3>      # sauberer Shutdown, meldet sich bei Eureka ab
+# Schleife (gekürzt): 8× curl localhost:8080/api/v1/tickets/1 (Titel, HTTP-Status, Dauer), danach jeweils cb
+14:36:36 Aufruf 1: Fallback Ticket (HTTP 200 0.029364s) -> CLOSED buffered=2 failed=1 notPermitted=0 rate=-1.0%
+14:36:36 Aufruf 2: Fallback Ticket (HTTP 200 0.015690s) -> CLOSED buffered=3 failed=2 notPermitted=0 rate=-1.0%
+14:36:36 Aufruf 3: Fallback Ticket (HTTP 200 0.017329s) -> CLOSED buffered=4 failed=3 notPermitted=0 rate=-1.0%
+14:36:36 Aufruf 4: Fallback Ticket (HTTP 200 0.017072s) -> OPEN buffered=5 failed=4 notPermitted=0 rate=80.0%
+14:36:36 Aufruf 5: Fallback Ticket (HTTP 200 0.007834s) -> OPEN buffered=5 failed=4 notPermitted=1 rate=80.0%
+14:36:36 Aufruf 6: Fallback Ticket (HTTP 200 0.006908s) -> OPEN buffered=5 failed=4 notPermitted=2 rate=80.0%
+14:36:36 Aufruf 7: Fallback Ticket (HTTP 200 0.007141s) -> OPEN buffered=5 failed=4 notPermitted=3 rate=80.0%
+14:36:36 Aufruf 8: Fallback Ticket (HTTP 200 0.006629s) -> OPEN buffered=5 failed=4 notPermitted=4 rate=80.0%
+# 10 s warten, UserManagement3 starten, alle 4 s aufrufen bis CLOSED
+14:36:46 10 s gewartet: OPEN buffered=5 failed=4 notPermitted=4 rate=80.0%
+14:36:46 UserManagement3 gestartet
+14:36:46 Aufruf 9: Fallback Ticket -> OPEN buffered=5 failed=4 notPermitted=5 rate=80.0%
+14:36:50 Aufruf 10: Fallback Ticket -> HALF_OPEN buffered=1 failed=1 notPermitted=0 rate=-1.0%
+14:36:54 Aufruf 11: Fallback Ticket -> HALF_OPEN buffered=2 failed=2 notPermitted=0 rate=-1.0%
+14:36:58 Aufruf 12: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=0 rate=100.0%
+14:37:02 Aufruf 13: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=1 rate=100.0%
+14:37:06 Aufruf 14: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=2 rate=100.0%
+14:37:10 Aufruf 15: Fallback Ticket -> HALF_OPEN buffered=1 failed=1 notPermitted=0 rate=-1.0%
+14:37:14 Aufruf 16: Fallback Ticket -> HALF_OPEN buffered=2 failed=2 notPermitted=0 rate=-1.0%
+14:37:18 Aufruf 17: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=0 rate=100.0%
+14:37:22 Aufruf 18: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=1 rate=100.0%
+14:37:26 Aufruf 19: Fallback Ticket -> OPEN buffered=3 failed=3 notPermitted=2 rate=100.0%
+14:37:30 Aufruf 20: Add the ability to sort by release date -> HALF_OPEN buffered=1 failed=0 notPermitted=0 rate=-1.0%
+14:37:35 Aufruf 21: Add the ability to sort by release date -> HALF_OPEN buffered=2 failed=0 notPermitted=0 rate=-1.0%
+14:37:39 Aufruf 22: Add the ability to sort by release date -> CLOSED buffered=0 failed=0 notPermitted=0 rate=-1.0%
+14:37:43 Aufruf 23: Add the ability to sort by release date -> CLOSED buffered=1 failed=0 notPermitted=0 rate=-1.0%

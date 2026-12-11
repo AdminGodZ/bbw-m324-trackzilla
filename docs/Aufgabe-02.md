@@ -15,7 +15,7 @@ Branch: `feature/parent-pom` · Commit: `build: einheitlicher Parent, eureka-ser
 | Actuator doppelt im Parent | Parent-`<dependencies>` neu aufgebaut (siehe unten). |
 | `java.version` in jedem POM | Nur im Parent. |
 | groupId `ch.bbw`/`ch.clip` gemischt | Alle Module erben `ch.clip`. ApplicationCatalog3 heisst neu `ch.clip:ApplicationCatalog3`. Mit `bugtracker` hätte er mit dem Parent kollidiert. |
-| 6 Maven-Wrapper (3.9.5 / 3.9.7) | Ein Wrapper im Root, auf Maven 3.9.9 aktualisiert. Die Modul-Wrapper sind gelöscht. |
+| 6 Maven-Wrapper (3.9.5 / 3.9.7) | Ein Wrapper im Root, auf Maven 3.9.9 aktualisiert (später per Dependabot auf 3.10.3, PR #20). Die Modul-Wrapper sind gelöscht. |
 | Tote Konfiguration | H2-Properties im eureka-server und die ungenutzten Testcontainers-Abhängigkeiten in ApplicationCatalog3 entfernt. |
 
 > **Nachtrag (Aufgabe 10):** Der Nutzen des Parents zeigte sich später: Für `spring-boot:build-image` mit Docker 29 war mindestens Spring Boot 3.4.12 nötig. Das Upgrade auf `spring-boot-starter-parent:3.5.16` und Spring Cloud `2025.0.3` brauchte nur **zwei geänderte Zeilen im Parent**, für alle sechs Module (siehe [Aufgabe 10](Aufgabe-10.md)).

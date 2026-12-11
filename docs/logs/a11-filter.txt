@@ -1,0 +1,20 @@
+$ curl -s localhost:8080/api/tickets/1 | jq -c "{id, title, personId}"
+{"id":1,"title":"Add the ability to sort by release date","personId":2}
+$ curl -s -o /dev/null -w "%{http_code} %{url}" localhost:8080/api/tickets/1; echo
+200 localhost:8080/api/tickets/1
+$ curl -s -o /dev/null -w "%{http_code} %{url}" localhost:8080/unbekannt; echo
+404 localhost:8080/unbekannt
+$ curl -s localhost:8080/actuator/gateway/routes | jq -r ".[] | \"\(.route_id)  \(.uri)\", (.filters[] | \"    \" + .)"
+ticket-service-route  lb://ticket-management-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+ticket-service-route-api  lb://ticket-management-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+user-service-route  lb://user-management-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+user-service-route-api  lb://user-management-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+application-service-route  lb://application-catalog-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+ticket-service-route-public  lb://ticket-management-service
+    [[AddRequestHeader X-Gateway = 'trackzilla-api-gateway'], order = 1]
+    [[RewritePath /api/tickets(?<segment>/?.*) = '/api/v1/tickets${segment}'], order = 1]

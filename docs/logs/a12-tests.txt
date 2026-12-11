@@ -1,0 +1,17 @@
+$ ./mvnw -B -ntp clean verify
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in ch.bbw.ticketmanagement.TicketCircuitBreakerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in ch.bbw.ticketmanagement.TicketServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in ch.bbw.ticketmanagement.TicketRestControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in ch.bbw.ticketmanagement.TicketFallbackTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in ch.bbw.ticketmanagement.TicketManagement3ApplicationTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.GatewayCircuitBreakerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.GatewayRoutesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.ApiGatewayApplicationTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  22.843 s

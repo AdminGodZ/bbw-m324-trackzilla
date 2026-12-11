@@ -1,0 +1,14 @@
+$ ./mvnw -B -ntp -pl api-gateway -am verify
+[INFO] Reactor Build Order:
+[INFO] trackzilla                                                         [pom]
+[INFO] api-gateway                                                        [jar]
+[INFO] Building trackzilla 1.1.0-SNAPSHOT
+[INFO] Building api-gateway 1.1.0-SNAPSHOT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.GatewayRoutesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in ch.clip.api_gateway.ApiGatewayApplicationTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Reactor Summary for trackzilla 1.1.0-SNAPSHOT:
+[INFO] trackzilla ......................................... SUCCESS [  0.136 s]
+[INFO] api-gateway ........................................ SUCCESS [  5.411 s]
+[INFO] BUILD SUCCESS
+[INFO] Total time:  5.684 s
