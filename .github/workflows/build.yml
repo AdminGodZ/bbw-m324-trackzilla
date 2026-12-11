@@ -82,3 +82,43 @@ jobs:
             api-gateway/target/*.jar
           if-no-files-found: error
           retention-days: 7
+
+  # Erweiterung Aufgabe 09: Jeder Push auf main veröffentlicht den aktuellen SNAPSHOT.
+  # Releases (feste Versionen) kommen ausschliesslich aus release.yml bei einem Tag v*.
+  snapshot-deploy:
+    name: SNAPSHOT nach GitHub Packages
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: Java 17 (Temurin) mit Server "github"
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          server-id: github
+          server-username-env-var: GITHUB_ACTOR
+          server-password-env-var: GITHUB_TOKEN
+
+      - name: Nur SNAPSHOT-Versionen zulassen
+        run: |
+          VERSION=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "Version auf main: $VERSION"
+          if [[ "$VERSION" != *-SNAPSHOT ]]; then
+            echo "::error::Auf main muss eine -SNAPSHOT-Version stehen, Releases nur per Tag (release.yml)."
+            exit 1
+          fi
+
+      - name: trackzilla-common (mit Parent) als SNAPSHOT deployen
+        run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests

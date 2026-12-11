@@ -1,0 +1,77 @@
+# CD: Bei einem Release-Tag (v1.2.3) die Version aus dem Tag setzen, bauen, testen,
+# trackzilla-common (mit Parent-POM) nach GitHub Packages deployen und einen GitHub Release
+# mit den Fat-JARs der Services erstellen.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+# minimal: Release anlegen (contents) und Packages schreiben (packages)
+permissions:
+  contents: write
+  packages: write
+
+# nie zwei Releases gleichzeitig
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # setup-java schreibt eine settings.xml, die Benutzer und Token aus Umgebungsvariablen liest:
+      # GITHUB_ACTOR (= github.actor) setzt der Runner selbst, das Token kommt aus dem Secret GITHUB_TOKEN.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Code des Tags auschecken
+        uses: actions/checkout@v7
+
+      - name: Java 17 (Temurin) mit Maven-Cache und Server "github"
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          # erzeugt <server><id>github</id> in ~/.m2/settings.xml auf dem Runner
+          server-id: github
+          server-username-env-var: GITHUB_ACTOR
+          server-password-env-var: GITHUB_TOKEN
+
+      - name: Version aus dem Tag ableiten (v1.0.1 -> 1.0.1)
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME ist keine SemVer-Release-Version (vMAJOR.MINOR.PATCH)"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Release-Version: $VERSION"
+
+      - name: Version in allen POMs setzen
+        run: ./mvnw -B -ntp versions:set -DnewVersion=${{ steps.version.outputs.version }} -DgenerateBackupPoms=false
+
+      - name: Bauen und testen
+        run: ./mvnw -B -ntp verify
+
+      - name: trackzilla-common (mit Parent) nach GitHub Packages deployen
+        run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests
+
+      - name: GitHub Release mit den Fat-JARs erstellen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "TrackZilla ${{ steps.version.outputs.version }}" \
+            --generate-notes \
+            --verify-tag \
+            trackzilla-common/target/trackzilla-common-*.jar \
+            eureka-server/target/eureka-server-*.jar \
+            UserManagement3/target/UserManagement3-*.jar \
+            TicketManagement3/target/TicketManagement3-*.jar \
+            ApplicationCatalog3/target/ApplicationCatalog3-*.jar \
+            api-gateway/target/api-gateway-*.jar
