@@ -34,6 +34,6 @@
         </dependency>
     </dependencies>
 
-    <!-- Bewusst KEIN spring-boot-maven-plugin: sonst würde repackage ein Fat-JAR bauen,
+    <!-- Bewusst kein spring-boot-maven-plugin: sonst würde repackage ein Fat-JAR bauen,
          dessen Klassen unter BOOT-INF/classes liegen und für andere Projekte unbrauchbar sind. -->
 </project>

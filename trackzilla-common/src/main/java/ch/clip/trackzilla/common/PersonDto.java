@@ -22,7 +22,7 @@ public record PersonDto(
 
     /**
      * Konstruktor aus Version 1.0.0 (ohne E-Mail). Bleibt erhalten, damit bestehender
-     * Code weiter kompiliert: Das neue Feld ist damit eine abwärtskompatible Erweiterung (MINOR).
+     * Code weiter kompiliert: Das neue Feld ist damit eine abwärtskompatible Erweiterung (Minor).
      *
      * @since 1.0.0
      */

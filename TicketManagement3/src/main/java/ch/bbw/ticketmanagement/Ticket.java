@@ -1,6 +1,7 @@
 package ch.bbw.ticketmanagement;
 
 
+import ch.clip.trackzilla.common.TicketDto;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -38,4 +39,8 @@ public class Ticket {
         this.personId = person_id;
     }
 
+    /** Wandelt die Entity in das gemeinsame Austauschformat aus trackzilla-common um. */
+    public TicketDto toDto() {
+        return new TicketDto(id, title, description, applicationId, personId);
+    }
 }

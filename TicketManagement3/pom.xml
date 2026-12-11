@@ -86,6 +86,14 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
+                    <!-- Lombok wird nur beim Kompilieren gebraucht. Scope provided reicht dafür nicht:
+                         repackage packt auch provided-Abhängigkeiten ins Fat-JAR, darum explizit ausschliessen. -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
                     <!-- OCI-Image per Cloud Native Buildpacks (spring-boot:build-image), kein Dockerfile -->
                     <image>
                         <name>${image.repository}:${project.version}</name>

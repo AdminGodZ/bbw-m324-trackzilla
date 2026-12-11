@@ -17,7 +17,7 @@
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
-    <!-- Versionen kommen aus der Spring-Cloud-BOM im Parent (Release Train 2023.0.x passt zu Boot 3.3.x) -->
+    <!-- Versionen kommen aus der Spring-Cloud-BOM im Parent (Release Train 2025.0.x passt zu Boot 3.5.x) -->
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
