@@ -12,6 +12,11 @@
     <name>TicketManagement3</name>
     <description>Microservice: Tickets (ticket-management-service)</description>
 
+    <properties>
+        <!-- Fat-JAR einer Anwendung: wird nicht in GitHub Packages veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>ch.clip</groupId>

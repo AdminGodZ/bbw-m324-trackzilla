@@ -12,6 +12,11 @@
     <name>UserManagement3</name>
     <description>Microservice: Personen (user-management-service)</description>
 
+    <properties>
+        <!-- Fat-JAR einer Anwendung: wird nicht in GitHub Packages veröffentlicht -->
+        <maven.deploy.skip>true</maven.deploy.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>ch.clip</groupId>
