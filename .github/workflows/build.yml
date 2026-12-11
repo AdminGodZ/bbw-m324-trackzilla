@@ -18,10 +18,11 @@ on:
 permissions:
   contents: read
 
-# ältere Läufe desselben Branches/PRs abbrechen, wenn neue Commits kommen
+# Bei Pull Requests ältere Läufe abbrechen, wenn neue Commits kommen. Auf main nie abbrechen:
+# sonst bricht ein neuer Merge einen laufenden SNAPSHOT-Deploy mittendrin ab.
 concurrency:
   group: build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -102,8 +103,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Code auschecken
@@ -146,6 +145,8 @@ jobs:
 
       - name: trackzilla-common (mit Parent) als SNAPSHOT deployen
         timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests
 
   # Aufgabe 10 (Erweiterung): vollständigen Maven-Abhängigkeitsbaum (inkl. transitiver Versionen

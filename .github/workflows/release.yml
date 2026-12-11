@@ -21,10 +21,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      # setup-java schreibt eine settings.xml, die Benutzer und Token aus Umgebungsvariablen liest:
-      # GITHUB_ACTOR (= github.actor) setzt der Runner selbst, das Token kommt aus dem Secret GITHUB_TOKEN.
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    # Kein GITHUB_TOKEN auf Job-Ebene: Build und Tests (Testcode, Maven-Plugins) sehen kein Token
+    # mit Schreibrechten. Nur die drei Veröffentlichungs-Schritte erhalten es über env.
 
     steps:
       - name: Code des Tags auschecken
@@ -35,7 +33,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          # erzeugt <server><id>github</id> in ~/.m2/settings.xml auf dem Runner
+          # erzeugt <server><id>github</id> in ~/.m2/settings.xml auf dem Runner. Die Datei enthält kein Token,
+          # nur Verweise auf die Umgebungsvariablen GITHUB_ACTOR (setzt der Runner) und GITHUB_TOKEN (nur in den Veröffentlichungs-Schritten).
           server-id: github
           server-username-env-var: GITHUB_ACTOR
           server-password-env-var: GITHUB_TOKEN
@@ -61,7 +60,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME ist keine SemVer-Release-Version (vMAJOR.MINOR.PATCH)"
+            echo "::error::Tag $GITHUB_REF_NAME ist keine SemVer-Release-Version (vX.Y.Z)"
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -74,6 +73,8 @@ jobs:
         run: ./mvnw -B -ntp verify
 
       - name: trackzilla-common (mit Parent) nach GitHub Packages deployen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests
 
       # Aufgabe 10: OCI-Image per Buildpacks (kein Dockerfile). Das POM von TicketManagement3 benennt das
@@ -82,6 +83,7 @@ jobs:
       - name: Container-Image TicketManagement3 bauen und nach ghcr.io pushen
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trackzilla-ticketmanagement3"
           ./mvnw -B -ntp -pl TicketManagement3 spring-boot:build-image -DskipTests -Dimage.repository="$IMAGE"
