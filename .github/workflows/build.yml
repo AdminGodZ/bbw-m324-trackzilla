@@ -130,3 +130,31 @@ jobs:
       - name: trackzilla-common (mit Parent) als SNAPSHOT deployen
         timeout-minutes: 10
         run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests
+
+  # Aufgabe 10 (Erweiterung): vollständigen Maven-Abhängigkeitsbaum (inkl. transitiver Versionen
+  # aus Parent und BOMs) an den GitHub Dependency Graph melden. Erst damit kann Dependabot
+  # Schwachstellen in den tatsächlich verwendeten Versionen erkennen.
+  dependency-graph:
+    name: Abhängigkeiten an GitHub melden
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: Java 17 (Temurin) mit Maven-Cache
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Maven Wrapper vorbereiten (Timeout und Wiederholung)
+        run: .github/scripts/mvnw-warmup.sh
+
+      - name: Abhängigkeitsbaum melden
+        uses: advanced-security/maven-dependency-submission-action@v6

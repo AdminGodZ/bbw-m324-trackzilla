@@ -1,13 +1,13 @@
 # CD: Bei einem Release-Tag (v1.2.3) die Version aus dem Tag setzen, bauen, testen,
-# trackzilla-common (mit Parent-POM) nach GitHub Packages deployen und einen GitHub Release
-# mit den Fat-JARs der Services erstellen.
+# trackzilla-common (mit Parent-POM) nach GitHub Packages deployen, das Container-Image von
+# TicketManagement3 nach ghcr.io pushen und einen GitHub Release mit den Fat-JARs erstellen.
 name: release
 
 on:
   push:
     tags: ['v*']
 
-# minimal: Release anlegen (contents) und Packages schreiben (packages)
+# minimal: Release anlegen (contents) und Packages schreiben (packages, gilt auch für ghcr.io)
 permissions:
   contents: write
   packages: write
@@ -63,6 +63,22 @@ jobs:
 
       - name: trackzilla-common (mit Parent) nach GitHub Packages deployen
         run: ./mvnw -B -ntp -pl trackzilla-common -am deploy -DskipTests
+
+      # Aufgabe 10: OCI-Image per Buildpacks (kein Dockerfile). Das POM von TicketManagement3 benennt das
+      # Image ${image.repository}:${project.version}; die Version stammt aus versions:set, dazu "latest".
+      # trackzilla-common liegt nach dem Deploy-Schritt bereits im lokalen Maven-Repository.
+      - name: Container-Image TicketManagement3 bauen und nach ghcr.io pushen
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trackzilla-ticketmanagement3"
+          ./mvnw -B -ntp -pl TicketManagement3 spring-boot:build-image -DskipTests -Dimage.repository="$IMAGE"
+          docker tag "$IMAGE:$VERSION" "$IMAGE:latest"
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:latest"
+          echo "### Container-Image" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`docker pull $IMAGE:$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
 
       - name: GitHub Release mit den Fat-JARs erstellen
         env:
