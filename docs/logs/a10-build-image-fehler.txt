@@ -1,0 +1,14 @@
+# Versuch 1: Befehl aus der Aufgabe, trackzilla-common 1.1.0-SNAPSHOT ist nicht im lokalen Repository
+$ ./mvnw -B -pl TicketManagement3 spring-boot:build-image
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal on project TicketManagement3: Could not resolve dependencies for project ch.clip:TicketManagement3:jar:1.1.0-SNAPSHOT
+[ERROR] dependency: ch.clip:trackzilla-common:jar:1.1.0-SNAPSHOT (compile)
+[ERROR]   Could not find artifact ch.clip:trackzilla-common:jar:1.1.0-SNAPSHOT
+# Versuch 2: Library installiert, aber Spring Boot 3.3.3 spricht Docker 29 mit API 1.24 an
+$ ./mvnw -B -ntp -pl trackzilla-common -am install -DskipTests
+[INFO] BUILD SUCCESS
+$ ./mvnw -B -ntp -pl TicketManagement3 spring-boot:build-image -DskipTests
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:3.3.3:build-image (default-cli) on project TicketManagement3: 
+[ERROR]   Docker API call to '/Users/timheld/.docker/run/docker.sock/v1.24/images/create?fromImage=docker.io%2Fpaketobuildpacks%2Fbuilder-jammy-base%3Alatest' failed with status code 400 "Bad Request"
+$ docker version --format "server api {{.Server.APIVersion}}, min {{.Server.MinAPIVersion}}"
+server api 1.57, min 1.40

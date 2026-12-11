@@ -1,0 +1,21 @@
+$ docker images ghcr.io/admingodz/trackzilla-ticketmanagement3
+IMAGE                                                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0-SNAPSHOT   e6a2ae0c3194        608MB          295MB   U    
+$ docker run -d --name ticketmanagement3 -p 8080:8080 -e SERVER_PORT=8080 -e EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka/ ghcr.io/admingodz/trackzilla-ticketmanagement3:1.1.0-SNAPSHOT
+6d8b279284b32f893c8c8a31a6e85e45ded0d46e83ce305f752446828ecd126d
+$ docker logs ticketmanagement3 | grep -E "Started TicketApplication|registration status"
+Picked up JAVA_TOOL_OPTIONS: -Djava.security.properties=/layers/paketo-buildpacks_bellsoft-liberica/java-security-properties/java-security.properties -XX:+ExitOnOutOfMemoryError -XX:MaxDirectMemorySize=10M -Xmx6716751K -XX:MaxMetaspaceSize=156004K -XX:ReservedCodeCacheSize=240M -Xss1M -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+PrintNMTStatistics -Dorg.springframework.cloud.bindings.boot.enable=true
+2026-12-11T13:16:19.853Z  INFO 1 --- [ticket-management-service] [           main] c.b.ticketmanagement.TicketApplication   : Started TicketApplication in 2.561 seconds (process running for 2.745)
+2026-12-11T13:16:19.889Z  INFO 1 --- [ticket-management-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TICKET-MANAGEMENT-SERVICE/ticket-management-service:-847940920 - registration status: 204
+$ docker ps --filter name=ticketmanagement3 --format "{{.Names}}  {{.Status}}  {{.Ports}}"
+ticketmanagement3  Up 2 minutes  0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+$ curl -s localhost:8080/tickets/1 | jq "{title, applicationId, personId}"
+{
+  "title": "Add the ability to sort by release date",
+  "applicationId": 1,
+  "personId": 2
+}
+$ curl -s localhost:8080/actuator/health | jq .status
+"UP"
+$ curl -s -H "Accept: application/json" localhost:8761/eureka/apps | jq -r ".applications.application[].instance[] | \"\(.app)  \(.hostName):\(.port.\"\$\")  \(.status)\""
+TICKET-MANAGEMENT-SERVICE  localhost:8080  UP
