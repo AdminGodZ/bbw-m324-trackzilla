@@ -22,7 +22,7 @@ Branch: `feature/parent-pom` · Commit: `build: einheitlicher Parent, eureka-ser
 
 > **Nachtrag (Aufgabe 10):** Der Nutzen des Parents zeigte sich später: Für `spring-boot:build-image` mit Docker 29 war ein neueres Spring Boot nötig, weil das Plugin von 3.3.3 die Docker-API 1.24 anspricht. Das Upgrade auf `spring-boot-starter-parent:3.5.16` und Spring Cloud `2025.0.3` brauchte für alle sechs Module nur **zwei geänderte Zeilen im Parent**. Dazu kam ein neuer Starter-Name im Gateway (`spring-cloud-starter-gateway-server-webflux`), weil der alte in Spring Cloud 2025.0 deprecated ist (siehe [Aufgabe 10](Aufgabe-10.md)).
 
-`api-gateway` bleibt in diesem Schritt unverändert (eigener Parent). Es wird in [Aufgabe 11](Aufgabe-11.md) sauber in den Parent eingebunden.
+`api-gateway` bleibt in diesem Schritt unverändert (eigener Parent). Eingebunden habe ich es später in PR #5 (zur Zeit von [Aufgabe 05](Aufgabe-05.md)), ausgebaut in [Aufgabe 11](Aufgabe-11.md).
 
 ## Entscheid: Was gehört in die `<dependencies>` des Parents?
 
@@ -55,4 +55,4 @@ Im Parent konfiguriert: `requireJavaVersion [17,)` und `requireMavenVersion [3.9
 
 ---
 
-Transkripte der Terminal-Bilder: [`a02-enforcer.txt`](logs/a02-enforcer.txt), [`a02-pl-am.txt`](logs/a02-pl-am.txt), [`a02-reactor.txt`](logs/a02-reactor.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a02-enforcer.txt`](logs/a02-enforcer.txt), [`a02-pl-am.txt`](logs/a02-pl-am.txt), [`a02-reactor.txt`](logs/a02-reactor.txt)

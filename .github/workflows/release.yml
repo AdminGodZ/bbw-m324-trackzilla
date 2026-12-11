@@ -21,12 +21,15 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Kein GITHUB_TOKEN auf Job-Ebene: Build und Tests (Testcode, Maven-Plugins) sehen kein Token
-    # mit Schreibrechten. Nur die drei Veröffentlichungs-Schritte erhalten es über env.
+    # Das Token steht nicht auf Job-Ebene und wird beim Checkout nicht in .git/config gespeichert
+    # (persist-credentials: false). Versions-Schritt, Build und Tests laufen damit ohne Token.
+    # Nur die drei Veröffentlichungs-Schritte erhalten es über env.
 
     steps:
       - name: Code des Tags auschecken
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Java 17 (Temurin) mit Server "github"
         uses: actions/setup-java@v6
@@ -80,17 +83,25 @@ jobs:
       # Aufgabe 10: OCI-Image per Buildpacks (kein Dockerfile). Das POM von TicketManagement3 benennt das
       # Image ${image.repository}:${project.version}; die Version stammt aus versions:set, dazu "latest".
       # trackzilla-common liegt nach dem Deploy-Schritt bereits im lokalen Maven-Repository.
-      - name: Container-Image TicketManagement3 bauen und nach ghcr.io pushen
+      # Bauen läuft ohne Token, nur der Push-Schritt meldet sich bei ghcr.io an.
+      - name: Container-Image TicketManagement3 bauen
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/trackzilla-ticketmanagement3"
           ./mvnw -B -ntp -pl TicketManagement3 spring-boot:build-image -DskipTests -Dimage.repository="$IMAGE"
           docker tag "$IMAGE:$VERSION" "$IMAGE:latest"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      - name: Container-Image nach ghcr.io pushen
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
           echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$VERSION"
           docker push "$IMAGE:latest"
+          docker logout ghcr.io
           echo "### Container-Image" >> "$GITHUB_STEP_SUMMARY"
           echo "\`docker pull $IMAGE:$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
 

@@ -15,7 +15,7 @@ Branch: `feature/trackzilla-common`
 | Test-Abhängigkeiten | `spring-boot-starter-test` (vom Parent), `hibernate-validator` und `tomcat-embed-el` (nur `test`) |
 | Plugins | **kein** `spring-boot-maven-plugin`, also kein `repackage` |
 
-`PersonDto` ersetzt die nachgebauten Felder `ownerName`/`ownerRole` im ApplicationCatalog3 (siehe Aufgabe 04). `TicketDto` entspricht der Entity `Ticket` aus TicketManagement3, `GET /api/v1/{id}` im Ticket-Service liefert es (`Ticket.toDto()`). `ErrorResponse` ist neu und vereinheitlicht die Fehlerantworten: UserManagement3 und TicketManagement3 antworten bei einer unbekannten ID mit `404` und diesem Format (siehe Aufgabe 04).
+`PersonDto` ersetzt die nachgebauten Felder `ownerName`/`ownerRole` im ApplicationCatalog3 (siehe Aufgabe 04). `TicketDto` entspricht der Entity `Ticket` aus TicketManagement3, `GET /api/v1/tickets/{id}/dto` im Ticket-Service liefert es (`Ticket.toDto()`). `ErrorResponse` ist neu und vereinheitlicht die Fehlerantworten: `GET /api/v1/persons/{id}` (UserManagement3) sowie `GET /api/v1/tickets/{id}/dto` und `GET /api/v1/tickets/{id}` (TicketManagement3) antworten bei einer unbekannten ID mit `404` und diesem Format, auch über das Gateway (siehe Aufgabe 04 und 12).
 
 ## Tests (JUnit 5)
 
@@ -62,4 +62,4 @@ Das Library-JAR enthält nur die eigenen Klassen im Wurzelverzeichnis, darum kan
 
 ---
 
-Transkripte der Terminal-Bilder: [`a03-artefakt.txt`](logs/a03-artefakt.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a03-artefakt.txt`](logs/a03-artefakt.txt)

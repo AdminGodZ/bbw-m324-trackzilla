@@ -14,7 +14,7 @@ Ausgefüllte Folien (Antworten in Blau), direkt in den Vorlagen eingetragen:
 | 1 Vom git tag zum Artefakt | 1 | `git push` | Der Tag entsteht lokal und kommt erst mit `git push origin v1.0.1` auf GitHub ([Aufgabe 09](Aufgabe-09.md)). |
 | | 2 | GitHub Runner | Der Tag löst `release.yml` aus. Der Job läuft auf einem `ubuntu-latest`-Runner. |
 | | 3 | `mvn deploy` | `./mvnw -pl trackzilla-common -am deploy` im Runner |
-| | 4 | GitHub Packages | Ziel des Deploys. Die Services und `trackzilla-reporting` laden die Library von dort. |
+| | 4 | GitHub Packages | Ziel des Deploys. Fremde Konsumenten wie `trackzilla-reporting` laden die Library von dort, die TrackZilla-Services bauen sie im Reactor mit. |
 | 2 build.yml und release.yml | 1 | push / Pull Request | Trigger von `build.yml`. Es wird nur geprüft, nichts veröffentlicht ([Aufgabe 08](Aufgabe-08.md)). |
 | | 2 | Tag v* | Trigger von `release.yml`, danach `versions:set` mit `${GITHUB_REF_NAME#v}` |
 | | 3 | GitHub Packages | Ziel von `deploy` |

@@ -75,7 +75,7 @@
                 <version>${project.version}</version>
             </dependency>
             <!-- Sicherheits-Patches für transitive Abhängigkeiten von Eureka, die kein BOM-Property haben.
-                 Stehen vor dem BOM-Import und haben darum Vorrang. -->
+                 Direkt deklarierte Einträge haben Vorrang vor importierten BOMs. -->
             <dependency>
                 <groupId>org.bouncycastle</groupId>
                 <artifactId>bcprov-jdk18on</artifactId>

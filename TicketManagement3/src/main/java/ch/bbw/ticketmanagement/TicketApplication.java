@@ -1,6 +1,11 @@
 package ch.bbw.ticketmanagement;
 
 
+import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.core.registry.EntryAddedEvent;
+import io.github.resilience4j.core.registry.EntryRemovedEvent;
+import io.github.resilience4j.core.registry.EntryReplacedEvent;
+import io.github.resilience4j.core.registry.RegistryEventConsumer;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,6 +24,26 @@ public class TicketApplication {
 		SpringApplication.run(TicketApplication.class, args);
 	}
 
+
+	/** Zustandswechsel der Circuit Breaker (CLOSED, OPEN, HALF_OPEN) auf INFO loggen, ohne DEBUG für Resilience4j. */
+	@Bean
+	public RegistryEventConsumer<CircuitBreaker> zustandswechselLoggen() {
+		return new RegistryEventConsumer<>() {
+			@Override
+			public void onEntryAddedEvent(EntryAddedEvent<CircuitBreaker> event) {
+				event.getAddedEntry().getEventPublisher()
+						.onStateTransition(transition -> log.info(transition.toString()));
+			}
+
+			@Override
+			public void onEntryRemovedEvent(EntryRemovedEvent<CircuitBreaker> event) {
+			}
+
+			@Override
+			public void onEntryReplacedEvent(EntryReplacedEvent<CircuitBreaker> event) {
+			}
+		};
+	}
 
 	@Bean
 	public CommandLineRunner demoData(TicketRepository ticketRepository) {

@@ -1,9 +1,16 @@
-# TicketManagement3 1.2.0-SNAPSHOT lokal gestartet: java -jar … --server.port=18090 --eureka.client.enabled=false
-$ curl -s localhost:18090/api/v1/1 | jq -c .
+# eureka-server, UserManagement3, TicketManagement3 (--server.port=18090) und api-gateway 1.2.0-SNAPSHOT lokal gestartet (java -jar)
+# Aufrufe über das Gateway (Port 8080), Route /api/v1/tickets/**
+$ curl -s localhost:8080/api/v1/tickets/1/dto | jq -c .
 {"id":1,"title":"Add the ability to sort by release date","description":"The users need this new feature","applicationId":1,"personId":2}
 
-$ curl -s -w "  HTTP %{http_code}\n" localhost:18090/api/v1/99
-{"timestamp":"2026-12-11T15:24:20.822063Z","status":404,"error":"Not Found","message":"Ticket 99 nicht gefunden","path":"/api/v1/99"}  HTTP 404
+$ curl -s -w "  HTTP %{http_code}\n" localhost:8080/api/v1/tickets/99/dto
+{"timestamp":"2026-12-11T16:41:33.602711Z","status":404,"error":"Not Found","message":"Ticket 99 nicht gefunden","path":"/api/v1/tickets/99/dto"}  HTTP 404
+
+$ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "%{http_code} " localhost:8080/api/v1/tickets/99; done; echo
+404 404 404 404 404 404 
+
+$ curl -s localhost:18090/actuator/circuitbreakers | jq -c ".circuitBreakers[\"ticket-service-cb\"] | {state, failedCalls, bufferedCalls}"
+{"state":"CLOSED","failedCalls":0,"bufferedCalls":0}
 
 $ for e in health circuitbreakers env heapdump configprops; do echo "$e $(curl -s -o /dev/null -w %{http_code} localhost:18090/actuator/$e)"; done | column -t
 health           200
@@ -12,5 +19,24 @@ env              404
 heapdump         404
 configprops      404
 
+$ curl -s localhost:18090/actuator/health; echo
+{"status":"UP"}
+
+# Zum Vergleich ein echter Ausfall: 5 Aufrufe, die länger als 2 s dauern (Time Limiter), direkt am Service
+$ for i in 1 2 3 4 5; do curl -s localhost:18090/api/v1/tickets-slow/1 | jq -r .title; done
+Fallback Ticket
+Fallback Ticket
+Fallback Ticket
+Fallback Ticket
+Fallback Ticket
+
+$ curl -s localhost:18090/actuator/circuitbreakers | jq -c ".circuitBreakers[\"ticket-service-cb\"] | {state, failedCalls, bufferedCalls}"
+{"state":"OPEN","failedCalls":5,"bufferedCalls":5}
+
+# $TM3_LOG = Konsolenausgabe von TicketManagement3 (Zustandswechsel auf INFO, ohne DEBUG-Logging)
+$ grep -a "changed state" "$TM3_LOG" | cut -c 12-19,31-35,113-130,184-
+17:41:44 INFO.TicketApplication CircuitBreaker 'ticket-service-cb' changed state from CLOSED to OPEN
+
 $ unzip -l TicketManagement3/target/TicketManagement3-1.2.0-SNAPSHOT.jar | grep -c "BOOT-INF/lib/lombok"
 0
+

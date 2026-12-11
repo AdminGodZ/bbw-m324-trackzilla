@@ -49,4 +49,4 @@ Im Log stehen die Zeilen `Downloading from github: …`. Maven lädt erst die PO
 
 ---
 
-Transkripte der Terminal-Bilder: [`a07-fehler.txt`](logs/a07-fehler.txt), [`a07-remote.txt`](logs/a07-remote.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a07-fehler.txt`](logs/a07-fehler.txt), [`a07-remote.txt`](logs/a07-remote.txt)

@@ -33,7 +33,7 @@ Die Services referenzieren die Library ohne Version:
 | Service | Nutzung von `trackzilla-common` |
 | --- | --- |
 | ApplicationCatalog3 | `ownerName`/`ownerRole` sind durch ein `@Transient PersonDto owner` ersetzt. Die Getter `getOwnerName()` (= `owner.fullName()`) und `getOwnerRole()` liefern die REST-Felder wie bisher. `owner` selbst ist mit `@JsonIgnore` versteckt. |
-| TicketManagement3 | Die eigene Klasse `User` ist gelöscht. `UserClient` liest Personen direkt als `PersonDto`. Nachtrag (PR #30): `GET /api/v1/{id}` liefert das Ticket als `TicketDto` (`Ticket.toDto()`), eine unbekannte ID `404` mit `ErrorResponse`. Vorher kam bei einer unbekannten ID `200` mit leerem Body. Test: `TicketDtoEndpointTest`, live geprüft in [Aufgabe 12](Aufgabe-12.md) (`logs/a12-actuator-freigabe.txt`). |
+| TicketManagement3 | Die eigene Klasse `User` ist gelöscht. `UserClient` liest Personen direkt als `PersonDto`. Nachtrag (PR #30, Pfad seit PR #31): `GET /api/v1/tickets/{id}/dto` liefert das Ticket als `TicketDto` (`Ticket.toDto()`), eine unbekannte ID `404` mit `ErrorResponse`. Der Pfad liegt unter der Gateway-Route `/api/v1/tickets/**`. Tests: `TicketDtoEndpointTest`, live über das Gateway geprüft in [Aufgabe 12](Aufgabe-12.md) (`logs/a12-actuator-freigabe.txt`). |
 | UserManagement3 | `Person.toDto()` und neuer Endpunkt `GET /api/v1/persons/{id}`, der `PersonDto` liefert. Eine unbekannte ID liefert `404` mit einer `ErrorResponse`. |
 
 ## Verhalten bleibt gleich (ApplicationCatalog3)
@@ -96,4 +96,4 @@ Wichtige Zusatzbeobachtung: Auch `install` **nur** der Library reicht nicht. Die
 
 ---
 
-Transkripte der Terminal-Bilder: [`a04-diff.txt`](logs/a04-diff.txt), [`a04-ohne-reactor.txt`](logs/a04-ohne-reactor.txt), [`a04-reihenfolge.txt`](logs/a04-reihenfolge.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a04-diff.txt`](logs/a04-diff.txt), [`a04-ohne-reactor.txt`](logs/a04-ohne-reactor.txt), [`a04-reihenfolge.txt`](logs/a04-reihenfolge.txt)

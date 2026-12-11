@@ -75,12 +75,18 @@ Solange der Service die alte Version fest referenziert, baut und läuft er unver
 In den Parent gehört alles, was für alle Module gleich sein muss: Boot-Version über `spring-boot-starter-parent`, `java.version`, BOM-Import von Spring Cloud, `dependencyManagement` (auch für `trackzilla-common` und die Sicherheits-Patches), `distributionManagement`, Enforcer und Plugin-Konfiguration. Ins Modul gehört nur, was dieses Modul braucht: seine Abhängigkeiten ohne Version, modulspezifische Plugins wie die Image-Konfiguration in TicketManagement3 und `maven.deploy.skip` bei Anwendungen. Der Nutzen zeigte sich beim Upgrade auf Spring Boot 3.5: zwei Zeilen im Parent für sechs Module, dazu nur der neue Starter-Name im Gateway.
 
 **4) Sicherheitsrisiken bei Tokens und Dependencies?**
-Ein Personal Access Token trägt die Rechte des ganzen Kontos und läuft lange, darum liegt mein PAT nur in `~/.m2/settings.xml` (Rechte 600), hat nur den Scope `write:packages` und läuft am 09.02.2027 ab. In der CI gibt es keinen PAT: Das `GITHUB_TOKEN` gilt nur für einen Lauf und dieses Repository, und Schreibrechte bekommen nur die Jobs und Schritte, die veröffentlichen. Bei Dependencies ist jede Lücke im transitiven Baum auch eine Lücke von TrackZilla, dazu kommen manipulierte Pakete (Supply Chain) und veraltete Versionen. Gegenmittel sind zentrale Versionen im Parent, Dependabot und vor allem eine Framework-Version mit Support, denn ohne Support bleiben Lücken offen (siehe unten).
+Ein klassischer Personal Access Token gilt für alle Repositories und Packages meines Kontos und läuft lange, darum liegt mein PAT nur in `~/.m2/settings.xml` (Rechte 600), hat nur den Scope `write:packages` und läuft am 09.02.2027 ab. In der CI gibt es keinen PAT: Das `GITHUB_TOKEN` gilt nur für einen Lauf und dieses Repository, Schreibrechte haben nur die veröffentlichenden Jobs, und dort erhalten es nur die Veröffentlichungs-Schritte (Checkout mit `persist-credentials: false`). Bei Dependencies ist jede Lücke im transitiven Baum auch eine Lücke von TrackZilla, dazu kommen manipulierte Pakete (Supply Chain) und veraltete Versionen. Gegenmittel sind zentrale Versionen im Parent, Dependabot und vor allem eine Framework-Version mit Support, denn ohne Support bleiben Lücken offen (siehe unten).
 
-Ergänzung zu Frage 4, Rechte in den Workflows:
+## Rechte in den Workflows
 
-- `build.yml`: Standard `contents: read`. Nur auf `main` erhalten `snapshot-deploy` (`packages: write`) und `dependency-graph` (`contents: write`, für die Dependency-Submission-API) mehr.
-- `release.yml`: `contents: write` (Release) und `packages: write` (GitHub Packages und ghcr.io). Seit PR #30 steht das Token nur in den drei Veröffentlichungs-Schritten, Build und Tests sehen es nicht.
+| Workflow, Job | Rechte | Wo das Token verfügbar ist |
+| --- | --- | --- |
+| `build.yml`, `build` | `contents: read` | nirgends als Umgebungsvariable, Checkout ohne gespeichertes Token |
+| `build.yml`, `snapshot-deploy` (nur `main`) | `packages: write` | nur im Deploy-Schritt |
+| `build.yml`, `dependency-graph` (nur `main`) | `contents: write` (Dependency-Submission-API) | nur in der Action, die den Baum meldet |
+| `release.yml`, `release` | `contents: write`, `packages: write` | nur in Deploy, Image-Push und `gh release` |
+
+Seit PR #30 steht das Token nicht mehr auf Job-Ebene. Seit PR #31 speichert `actions/checkout` es zudem nicht mehr in `.git/config` (`persist-credentials: false`), und das Image wird ohne Token gebaut und erst im eigenen Push-Schritt hochgeladen. Damit können Build, Tests und Maven-Plugins das Token weder aus der Umgebung noch aus der Git-Konfiguration lesen.
 
 ## Erweiterung: Dependabot
 
@@ -90,7 +96,7 @@ Ergänzung zu Frage 4, Rechte in den Workflows:
   - #19 (Spring Cloud 2026.0) und #24 (Spring Cloud 2025.1) habe ich mit Begründung geschlossen. Beide Release-Trains gehören zu Spring Boot 4, der Build war rot (Eureka-Server startet nicht). Die Ignore-Regel gilt jetzt für `>= 2025.1.0`, Patches 2025.0.x kommen weiterhin.
   - #20, #21, #25 und #26 (Maven 3.10.3, Wrapper 3.3.4, Guava 33.8.0, Bouncy Castle 1.87) waren grün und sind gemergt.
 
-**Nach PR #23:** Die Sicherheits-Patches im Parent stehen in [`pom.xml`](../pom.xml) (Properties für Tomcat, Jackson, Netty, Log4j, HttpClient 5, FreeMarker und Einträge in `dependencyManagement` vor dem BOM-Import). Nach dem nächsten Lauf von `dependency-graph` auf `main` hat GitHub **41 von 45 Advisories automatisch als behoben markiert** (150 von 167 Meldungen). Offen bleiben 4 Advisories in Spring Framework 6.2, für die es keine Open-Source-Version mit Fix gibt (siehe unten).
+**Nach PR #23:** Die Sicherheits-Patches im Parent stehen in [`pom.xml`](../pom.xml) (Properties für Tomcat, Jackson, Netty, Log4j, HttpClient 5, FreeMarker und direkte Einträge in `dependencyManagement`, die Vorrang vor dem BOM haben). Nach dem nächsten Lauf von `dependency-graph` auf `main` hat GitHub **41 von 45 Advisories automatisch als behoben markiert** (150 von 167 Meldungen). Offen bleiben 4 Advisories in Spring Framework 6.2, für die es keine Open-Source-Version mit Fix gibt (siehe unten).
 
 ![Dependabot-Alerts nach PR #23](img/a10-dependabot.png)
 
@@ -109,7 +115,7 @@ Transkript: [`logs/a10-dependabot.txt`](logs/a10-dependabot.txt)
 
 | CVE | Komponente | Thema | In TrackZilla |
 | --- | --- | --- | --- |
-| CVE-2026-47890 (kritisch) | `spring-webmvc` | SSE-Stream-Korruption beim Rendern von View-Fragmenten | keine Server-Sent Events mit Fragmenten |
+| CVE-2026-47890 (kritisch) | `spring-webmvc`, `spring-webflux` | SSE-Stream-Korruption beim Rendern von View-Fragmenten | keine Server-Sent Events mit Fragmenten |
 | CVE-2026-47884 (kritisch) | `spring-webmvc` | Pfad-Begrenzung in `XsltView` | keine `XsltView` |
 | CVE-2026-47892 (kritisch) | `spring-webflux` | Header-Prädikate in funktionalen Endpunkten umgehbar | Gateway und Ticket-Service nutzen keine `RouterFunction` mit Header-Prädikaten |
 | CVE-2026-59281 (mittel) | `spring-web` | XSS über `EscapedErrors` | keine serverseitigen HTML-Views, nur JSON |
@@ -118,4 +124,4 @@ Das Risiko ist also gering. Bleibende Lösung ist aber nur Spring Boot 4 (Spring
 
 ---
 
-Transkripte der Terminal-Bilder: [`a10-build-image-fehler.txt`](logs/a10-build-image-fehler.txt), [`a10-build-image.txt`](logs/a10-build-image.txt), [`a10-dependabot.txt`](logs/a10-dependabot.txt), [`a10-docker-run.txt`](logs/a10-docker-run.txt), [`a10-release.txt`](logs/a10-release.txt)
+Die Terminal-Bilder sind aus diesen Transkripten gerendert, mit den echten Befehlen und Ausgaben (Kürzungen siehe [README](../README.md#belege-in-der-doku)): [`a10-build-image-fehler.txt`](logs/a10-build-image-fehler.txt), [`a10-build-image.txt`](logs/a10-build-image.txt), [`a10-dependabot.txt`](logs/a10-dependabot.txt), [`a10-docker-run.txt`](logs/a10-docker-run.txt), [`a10-release.txt`](logs/a10-release.txt)
