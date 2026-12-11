@@ -1,6 +1,7 @@
 package ch.bbw.ticketmanagement;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.timelimiter.annotation.TimeLimiter;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.circuitbreaker.ReactiveCircuitBreaker;
@@ -51,17 +52,20 @@ public class TicketRestController {
         // why this dosent work: return webClientBuilder.build().get().uri("http://ticket-management-service/api/v1/tickets").retrieve().bodyToFlux(Ticket.class);
         // because we dont have a service registry like eureka or consul, so we have to use the direct url with localhost and port
         // we have a registry like Eureka or Consul, we could use the service name like this: "http://ticket-management-service/api/v1/tickets"
+        // Spring Data REST antwortet im HAL-Format: {"_embedded":{"tickets":[...]}}
         return webClientBuilder.build()
                         .get()
                         .uri("http://ticket-management-service/tickets")
                         .retrieve()
-                        .bodyToFlux(Ticket.class);
+                        .bodyToMono(HalTickets.class)
+                        .flatMapIterable(HalTickets::tickets);
 //         return (Flux<Ticket>) ticketRepository.findAll();
     }
 
 
     @RequestMapping("/tickets/{id}")
     @CircuitBreaker(name = "ticket-service-cb", fallbackMethod = "getFallbackTicket")
+    @TimeLimiter(name = "ticket-service-cb") // ohne diese Annotation wirkt timeoutDuration=2s nicht
     public Mono<Ticket> getTicket(@PathVariable Integer id) throws InterruptedException {
         log.info("Calling Ticket Service to get ticket with id: {}", id);
 
@@ -74,7 +78,8 @@ public class TicketRestController {
     }
 
     @RequestMapping("/tickets-slow/{id}")
-    @CircuitBreaker(name = "ticket-service-cb", fallbackMethod = "getFallbackTicketsMono")
+    @CircuitBreaker(name = "ticket-service-cb", fallbackMethod = "getFallbackTicket")
+    @TimeLimiter(name = "ticket-service-cb")
     public Mono<Ticket> getTicketSlow(@PathVariable Integer id) throws InterruptedException {
         // Reaktive Verzögerung von 5 Sekunden (länger als timeout von 2s)
         return Mono.delay(Duration.ofSeconds(5))
