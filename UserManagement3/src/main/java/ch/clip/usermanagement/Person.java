@@ -1,5 +1,6 @@
 package ch.clip.usermanagement;
 
+import ch.clip.trackzilla.common.PersonDto;
 
 import jakarta.persistence.*;
 
@@ -63,5 +64,10 @@ public class Person {
     }
     public String getRole() {
         return role;
+    }
+
+    /** Wandelt die Entity in den gemeinsamen Datentyp aus trackzilla-common um. */
+    public PersonDto toDto() {
+        return new PersonDto(id, firstName, lastName, role);
     }
 }

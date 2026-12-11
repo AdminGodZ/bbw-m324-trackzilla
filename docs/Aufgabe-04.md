@@ -1,0 +1,91 @@
+# Aufgabe 04 – Artefakt in die Microservices einbinden
+
+Branch: `feature/common-einbinden`
+
+## Einbindung
+
+Die Version steht **nur im Parent**:
+
+```xml
+<!-- pom.xml (Parent) -->
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>ch.clip</groupId>
+      <artifactId>trackzilla-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    …
+```
+
+Die Services referenzieren die Library ohne Version:
+
+```xml
+<!-- UserManagement3, TicketManagement3, ApplicationCatalog3 -->
+<dependency>
+  <groupId>ch.clip</groupId>
+  <artifactId>trackzilla-common</artifactId>
+</dependency>
+```
+
+| Service | Nutzung von `trackzilla-common` |
+| --- | --- |
+| ApplicationCatalog3 | `ownerName`/`ownerRole` sind durch ein `@Transient PersonDto owner` ersetzt. Die Getter `getOwnerName()` (= `owner.fullName()`) und `getOwnerRole()` liefern die REST-Felder wie bisher. `owner` selbst ist mit `@JsonIgnore` versteckt. |
+| TicketManagement3 | Die eigene Klasse `User` ist gelöscht. `UserClient` liest Personen direkt als `PersonDto`. |
+| UserManagement3 | `Person.toDto()` und neuer Endpunkt `GET /api/v1/persons/{id}`, der `PersonDto` liefert. Eine unbekannte ID liefert `404` mit einer `ErrorResponse`. |
+
+## Verhalten bleibt gleich (ApplicationCatalog3)
+
+Die Antwort von `GET /applications/1` und `GET /applications` wurde vor und nach dem Umbau gespeichert und mit `diff` verglichen: **byte-identisch**.
+
+```json
+{
+  "name" : "Bug Tracker",
+  "description" : "An app to track defects.",
+  "ownerName" : null,
+  "ownerRole" : null,
+  "ownerId" : 1,
+  "_links" : { … }
+}
+```
+
+Beobachtung: `ownerName`/`ownerRole` sind schon in der Vorlage `null`, weil `@Transient`-Felder nicht in der Datenbank landen. Nach dem Laden aus H2 sind sie leer. Das Verhalten ist bewusst gleich geblieben. Der Test `ApplicationOwnerTest` sichert die Abbildung auf `PersonDto` und die Form der REST-Antwort ab.
+
+Neue Endpunkte in UserManagement3 (laufender Service):
+
+```text
+GET /api/v1/persons/1   -> {"id":1,"firstName":"Mary","lastName":"Richards","role":"SW-Engineer"}
+GET /api/v1/persons/99  -> 404 {"timestamp":"2026-12-11T12:18:47.810791Z","status":404,"error":"Not Found",
+                                "message":"Person 99 existiert nicht","path":"/api/v1/persons/99"}
+```
+
+## Eureka-Dashboard
+
+Eureka und die drei Services gestartet (`java -jar …`). Alle drei sind registriert (Status UP, zufällige Ports dank `server.port=0`):
+
+![Eureka-Dashboard](img/a04-eureka-dashboard.png)
+
+## Build-Reihenfolge im Reactor
+
+![Reactor-Reihenfolge](img/a04-reihenfolge.png)
+
+- Maven baut **trackzilla → trackzilla-common → eureka-server → UserManagement3 → TicketManagement3 → ApplicationCatalog3 → api-gateway**.
+- `trackzilla-common` steht vor den Services, weil sie davon abhängen. Der Reactor sortiert die Module topologisch nach ihren Abhängigkeiten (Parent und Dependencies), damit jedes Modul die bereits gebauten JARs seiner Abhängigkeiten nutzen kann.
+- **Test:** `trackzilla-common` in `<modules>` ans Ende verschoben. Die Library rutscht nur hinter eureka-server, das nicht von ihr abhängt, bleibt aber vor allen Services. Die `<modules>`-Reihenfolge ist nur der Startwert, die Abhängigkeiten haben Vorrang.
+
+## Einzelnes Modul ohne Reactor bauen
+
+![Modul ohne Reactor](img/a04-ohne-reactor.png)
+
+`cd TicketManagement3 && ../mvnw package` funktioniert **nicht** ohne vorheriges `install`. Ohne Reactor sucht Maven `trackzilla-common` im lokalen Repository `~/.m2` (und danach in Maven Central) und findet es nicht.
+
+Wichtige Zusatzbeobachtung: Auch `install` **nur** der Library reicht nicht. Die POM von `trackzilla-common` verweist auf den Parent `ch.clip:bugtracker`. Ein Konsument liest diesen Parent aus dem Repository, nicht über `relativePath`. Erst `-pl trackzilla-common -am install` installiert Parent und Library zusammen, dann klappt der Einzelbuild. Darum deployt auch die Pipeline in Aufgabe 09 mit `-am`.
+
+## Scopes anhand unserer Dependencies
+
+| Scope | Beispiel bei uns | Bedeutung |
+| --- | --- | --- |
+| `compile` (Standard) | `trackzilla-common`, `spring-boot-starter-data-jpa` | zum Kompilieren, Testen und zur Laufzeit nötig, wird transitiv weitergegeben und landet im Fat-JAR |
+| `provided` | `jakarta.validation-api` in trackzilla-common, `lombok` in TicketManagement3 | nur zum Kompilieren, die Laufzeitumgebung bringt es mit (Validator im Service) bzw. es wird gar nicht gebraucht (Lombok erzeugt Code zur Compile-Zeit). Nicht transitiv, nicht im JAR. |
+| `runtime` | `h2`, `spring-boot-devtools` | nicht zum Kompilieren (Code nutzt nur JDBC/JPA-Schnittstellen), aber zur Laufzeit im Classpath bzw. Fat-JAR |
+| `test` | `spring-boot-starter-test`, `hibernate-validator` in trackzilla-common | nur für `src/test`, nie im Artefakt |
