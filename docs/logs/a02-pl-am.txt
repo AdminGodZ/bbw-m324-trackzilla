@@ -1,0 +1,9 @@
+$ ./mvnw -B -pl TicketManagement3 -am clean package -DskipTests | grep -A5 "Reactor Summary"
+[INFO] Reactor Summary for trackzilla 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] trackzilla ......................................... SUCCESS [  0.170 s]
+[INFO] TicketManagement3 .................................. SUCCESS [  1.236 s]
+[INFO] ------------------------------------------------------------------------
+$ ./mvnw -B -pl TicketManagement3 clean package -DskipTests | grep -E "Building|BUILD"
+[INFO] Building TicketManagement3 0.0.1-SNAPSHOT
+[INFO] BUILD SUCCESS
